@@ -1,0 +1,166 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: rgba(243, 229, 193, 0.52);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    margin-top: 45px;
+}
+.container {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 40px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 50%;
+    max-width: 90%;
+    height: auto;
+}
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+form {
+    display: flex;
+    flex-direction: column;
+}
+label {
+    margin-bottom: 5px;
+    color: #666;
+    display: block;
+}
+input[type="text"], textarea, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical; /* 允许文本区域垂直调整大小 */
+}
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+.butdiv{
+    text-align: center;
+    margin-top: 30px;
+}
+fieldset{
+    margin-top: 20px;
+    border: 1px solid rgba(211, 210, 210, 0.01); /* 设置边框为2px宽度的实线，颜色为深灰色 */
+    border-radius: 20px;
+    height: auto;
+}
+.mbutton{
+    padding: 5px 10px;
+    background-color: rgba(171, 138, 54, 0.51);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    margin: 15px 25px 5px 25px;
+    border-radius: 20px;
+}
+.mbutton:hover {
+    background-color: rgba(165, 189, 204, 0.58);
+}
+.h3 {
+    font-size: 22px; /* 设置标签字体大小 */
+    font-weight: bold; /* 设置标签粗体 */
+    display: block; /* 让标签成为块级元素，占据单独一行 */
+    margin-bottom: 10px; /* 添加一些底部间距 */
+}
+.sousuokuang{
+    width: 350px;
+    margin-left: 20px;
+}
+input[type="text"]{
+    border-radius: 15px;
+}
+.fym{
+    display: flex;
+    margin-top: 12px;
+    margin-left: 30px;
+}
+.hz{
+    font-size: 15px;
+    margin-left: 40px;
+    color: #867932;
+    margin-top: 10px;
+}
+.l1{
+    font-size: 25px;
+}
+.sbut{
+    font-size: 15px;
+    padding: 5px 13px; /* 按钮内边距 */
+    border: none; /* 去除边框 */
+    background-color: #e7d099; /* 背景颜色 */
+    color: black; /* 文字颜色 */
+    border-radius: 20px; /* 圆角 */
+    transition: background-color 0.3s ease; /* 过渡效果 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    cursor: pointer;
+    margin-left: 5px;
+}
+.textoneaa{
+    width: 490px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical; /* 允许文本区域垂直调整大小 */
+    margin-left: 10px;
+}
+.texttwoaa{
+    width: 400px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical; /* 允许文本区域垂直调整大小 */
+    margin-left: 10px;
+}
+.cym{
+    width: 300px;
+    padding: 10px;
+    margin-top: 10px;
+}
+.cym zyj{
+    display: flex;
+}
+.kkk{
+    margin-left: 10px;
+    margin-top: -19px;
+}
+.kkkk{
+    margin-left: 10px;
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+.sbutt{
+    font-size: 15px;
+    padding: 8px 15px; /* 按钮内边距 */
+    border: none; /* 去除边框 */
+    background-color: #e7d099; /* 背景颜色 */
+    color: black; /* 文字颜色 */
+    border-radius: 20px; /* 圆角 */
+    transition: background-color 0.3s ease; /* 过渡效果 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    cursor: pointer;
+    margin-left: 350px;
+    width: 80px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+.fym label.option-label {
+    display: inline-block;
+    margin-top: 20px;
+    margin-right: 20px; /* 将选项标签间隔开一些 */
+    color: #666; /* 选项标签文字颜色 */
+}
+.option-group{
+    margin-top: 7px;
+    margin-left: 35px;
+    font-size: 22px;
+}
