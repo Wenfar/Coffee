@@ -321,13 +321,19 @@ input[name="r"]{
 <body>
 
 <%
-	session = request.getSession();
-	Long uid = (Long) session.getAttribute("uid");
-	int identify = (int) session.getAttribute("identify");
-	String s1 = "/users/list?uid=";
-	String s2 = "/teacher_center?uid=";
-	String s3 = "/center?uid=";
+	String identify = (String) session.getAttribute("identify");
+	String uid = session.getAttribute("id").toString(); // 获取用户 ID
+	String s1 = "userProfile.jsp"; // 普通用户个人中心页面
+	String s2 = "adminProfile.jsp?uid="; // 管理员个人中心页面，带参数
+	String s3 = "otherProfile.jsp?uid="; // 假设 identify == 3 的情况下页面
+//	session = request.getSession();
+//	Long uid = (Long) session.getAttribute("uid");
+//	int identify = (int) session.getAttribute("identify");
+//	String s1 = "/users/list?uid=";
+//	String s2 = "/teacher_center?uid=";
+//	String s3 = "/center?uid=";
 %>
+
 
 <div class="menu-bar">
 	<h1 class="logo">Touchstone FinEdu</h1>
@@ -337,8 +343,12 @@ input[name="r"]{
 
 		</li>
 		<li>
-			<button type="button" onclick="window.location.href='<%= identify == 1 ? s1: (identify == 2 ? s2+uid : (identify == 3 ? s3+uid : "")) %>';">个人中心</button>
-
+<%--			<button type="button" onclick="window.location.href='<%= identify.equals("user_identify")? s1: (identify.equals("admin_identify") ? s2+uid : (identify == 3 ? s3+uid : "")) %>';">个人中心</button>--%>
+	<!--普通用户跳转到 s1,identify.equals("admin_identify")：管理员跳转到 s2 + uid。identify.equals("3")：假设 identify == 3，跳转到 s3 + uid。-->
+	<button type="button"
+			onclick="window.location.href='<%= identify.equals("user_identify") ? s1 : (identify.equals("admin_identify") ? s2 + uid : (identify.equals("3") ? s3 + uid : "")) %>';">
+		个人中心
+	</button>
 		</li>
 		<li>
 			<button type="button"  onclick="window.location.href='/login.jsp'">退出登录</button>        </li>

@@ -76,7 +76,8 @@
     <form id="loginForm" action="register" method="post" onsubmit="event.preventDefault(); handleFormSubmit(document.activeElement.value);">
         <input type="hidden" name="identify" id="identify" value="用户">
         <button type="submit" name="role" value="用户" class="button">用户</button>
-        <button type="submit" name="role" value="管理员" class="button">管理者</button>
+        <button type="submit" name="role" value="管理员" class="button">管理者</button><br>
+        <a href="index.jsp">退出登录</a>
 
 
     </form>

@@ -51,13 +51,17 @@ public class LoginServlet extends HttpServlet {
                 id = users.getId();
                 session.setAttribute("id", id); // userID 是你从登录过程中获取的用户 ID
                 session.setAttribute("identify",identify);
+                session.setAttribute("username", username);
+                session.setAttribute("password", password);
+//                resp.sendRedirect(successPageUrl);
+
                 // 登录成功，统一跳转到一个页面，例如 dashboard.jsp
                 switch (identify) {
                     case "admin_identify":
                         successPageUrl = "http://localhost:8080/users/list"; // 管理者登录页面
                         break;
                     case "user_identify":
-                        successPageUrl = "http://localhost:8080/coffee/home.jsp"; // 学生登录页面
+                        successPageUrl = "http://localhost:8080/coffee/index.jsp"; // 学生登录页面
                         break;
                 }
                 // 登录成功后的统一页面 = "http://localhost:8080/home.jsp"
