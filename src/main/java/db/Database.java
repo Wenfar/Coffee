@@ -96,21 +96,5 @@ public class Database {
     }
 
 
-    //    //查看表中数据
-//    public ArrayList<Users> getAlluser() throws SQLException {
-//        ArrayList<Users> userlist = new ArrayList<Users>();
-//        PreparedStatement prep = con.prepareStatement("select * from users");
-//        prep.execute();
-//        ResultSet rs = prep.getResultSet();
-//        while (rs.next()) {
-//            long myuid = rs.getInt("uid");
-//            String myusername = rs.getString("username");
-//            String mypassword = rs.getString("password");
-//            Integer myidentify = rs.getInt("identify");
-//            userlist.add(new Users(myuid, myusername, mypassword, myidentify));
-//        }
-//        return userlist;
-//    }
-
 
 }

@@ -152,6 +152,35 @@
 
 
 
+/*购物数量*/
+.buy_quantity {
+    text-align: center;
+    /*margin: 20px;*/
+}
+.buy_quantity button {
+    padding: 10px 20px; /* 设置按钮的内边距 */
+    font-size: 16px;
+    color: white; /* 设置按钮文字颜色 */
+    background-color: #da8c0a; /* 设置按钮背景颜色 */
+    border: none; /* 去除按钮边框 */
+    border-radius: 5px; /* 设置按钮圆角 */
+    cursor: pointer; /* 设置鼠标悬停时的光标样式 */
+    margin-bottom: 10px;
+}
+.buy_quantity button:hover {
+    background-color: #0056b3; /* 设置按钮悬停时的背景颜色 */
+}
+.buy_quantity input {
+    width: 50px; /* 设置输入框的宽度 */
+    text-align: center;
+    padding: 10px;
+    margin: 0 10px;
+    font-size: 16px;
+    border: 1px solid #ccc; /* 设置输入框边框 */
+    border-radius: 5px; /* 设置输入框圆角 */
+}
+
+
 
 
 /*最顶部的bar，通用*/

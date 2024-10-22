@@ -9,14 +9,12 @@
 </head>
 <body>
 <link href="css/market.css" type="text/css" rel="stylesheet" />
-<%
-    // 检查是否有登录的用户
+<%// 检查是否有登录的用户
     session = request.getSession(false);
     String username = null;
     if (session != null) {
         username = (String) session.getAttribute("username");
     }
-
     String i_category = request.getParameter("item_category");
     if (i_category == null){
         i_category = "人气TOP";
@@ -24,7 +22,6 @@
     Connection conn = JDBCUtil.getConnection();
     String sql1 = "SELECT DISTINCT item_category FROM menu;";
     String sql2 = "SELECT * FROM menu where item_category = ?";
-
     ResultSet rs1,rs2;
     PreparedStatement stm1,stm2;
     stm1 = conn.prepareStatement(sql1);
@@ -70,7 +67,6 @@
         <% } %>
     </ul>
 </div>
-<!-- JavaScript 判断逻辑 -->
 <script>
     document.getElementById('marketLink').addEventListener('click', function(e) {
         <% if (username != null) { %>
@@ -93,38 +89,80 @@
         <% } %>
     });
 </script>
+
 <div class="container">
     <div class="qqq">
         <div class="sidebar">
-            <%
-                while (rs1.next()){
-            %>
+            <%while (rs1.next()){%>
             <ul>
                 <li><a href="market.jsp?item_category=<%=rs1.getString("item_category")%>"><%=rs1.getString("item_category")%></a> </li>
-            </ul><%}%>
+            </ul>  <%}%>
         </div>
     </div>
-
-
     <div class="subject">
         <div class="subjectone">
             <%
-                while (rs2.next()){
+                while (rs2.next()) {
+                    String item_id = String.valueOf(rs2.getInt("item_id"));
+                    boolean isAdded = session.getAttribute("item_added_" + item_id) != null;
             %>
-            <!-- 将图片设置为连接跳转到网站 -->
-            <a href="https://www.icourse163.org/course/SWUFE-1003020009">
                 <img src="<%=rs2.getString("item_image")%>">
             </a>
             <div class="subjecttextone"><%=rs2.getString("item_name")%></div>
-            <div class="subjecttexttwo">￥<%=rs2.getString("item_price")%></div>
-            <div class="subjecttextfour"><%=rs2.getString("item_stock")%></div>
-<%--            <div class="subjecttextthree">11</div>--%>
+            <div class="subjecttexttwo">￥<%=rs2.getFloat("item_price")%></div>
+            <div class="subjecttextfive">库存<%=rs2.getString("item_stock")%></div>
             <div class="subjecttextfive"><%=rs2.getString("item_describtion")%></div>
+            <form action="addToCarServlet" method="post">
+            <div class="buy_quantity">
+                <button type="button" id="decrease">-</button>
+                <input type="text" name="quantity" id="quantity" value="0">
+                <button type="button" id="increase">+</button></br>
+                <button type="submit" id="addToCar" data-item-id="<%= rs2.getInt("item_id") %>"
+                        <%= isAdded ? " disabled" : "" %>>
+                    <%= isAdded ? "已加入购物车" : "加入购物车" %>
+                </button>
+                <input type="hidden" name="item_id" id="item_id" value="<%= rs2.getInt("item_id") %>">
+            </div>
+            </form>
             <%}%>
         </div>
     </div>
 
 </div>
 
+<script>
+    // 获取按钮和输入框元素
+    const decreaseButton = document.getElementById('decrease');
+    const increaseButton = document.getElementById('increase');
+    const quantityInput = document.getElementById('quantity');
+    // const addTocarButton = document.getElementById('addToCar');
+    // 定义一个函数来更新数量
+    function updateQuantity(value) {
+        let currentQuantity = parseInt(quantityInput.value);
+        currentQuantity += value;
+        // 确保数量不会小于0
+        if (currentQuantity < 0) {
+            currentQuantity = 0;
+        }
+        quantityInput.value = currentQuantity;
+    }
+    //定义一个函数将商品加入购物车
+    // 为增加、减少按钮添加点击事件监听器
+    increaseButton.addEventListener('click', function() {
+        updateQuantity(1);});
+    decreaseButton.addEventListener('click', function() {
+        updateQuantity(-1);
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+        const addToCarButton = document.getElementById('addToCar');
+        if (addToCarButton.disabled) {
+            addToCarButton.onclick = function(event) {
+                event.preventDefault();
+            };
+        }
+    });
+
+
+</script>
 </body>
 </html>
