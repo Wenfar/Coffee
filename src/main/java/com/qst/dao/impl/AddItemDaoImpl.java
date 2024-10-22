@@ -27,20 +27,31 @@ public class AddItemDaoImpl implements AddItemDao {
             if (rs1.next()) {
                 float item_price = rs1.getFloat("item_price"); // 使用getFloat
                 float total_price = quantity * item_price;
-
-
-                String sql2 = "INSERT INTO order_item (order_id,item_id, quantity, total_price) VALUES ( ?, ?, ?, ?)"; // 假设order_id是已知的
-                ps2 = conn.prepareStatement(sql2);
-                ps2.setInt(1, 1);
-                ps2.setFloat(2, item_id);
-                ps2.setInt(3, quantity);
-                ps2.setFloat(4, total_price);
-                int rowsAffected = ps2.executeUpdate();
-                result = rowsAffected > 0;
-            }else {
-                System.out.println("插入失败，未找到商品价格");
+// 检查order_item中是否已经存在相同的item_id和order_id
+                String sqlCheck = "SELECT COUNT(*) FROM order_item WHERE item_id = ?";
+                PreparedStatement psCheck = conn.prepareStatement(sqlCheck);
+                psCheck.setInt(1, item_id);
+                ResultSet rsCheck = psCheck.executeQuery();
+                int count = 0;
+                if (rsCheck.next()) {
+                    count = rsCheck.getInt(1);
+                }
+                rsCheck.close();
+                psCheck.close();
+                if (count == 0) {
+                    String sql2 = "INSERT INTO order_item (order_id,item_id, quantity, total_price) VALUES ( ?, ?, ?, ?)"; // 假设order_id是已知的
+                    ps2 = conn.prepareStatement(sql2);
+                    ps2.setInt(1, 1);
+                    ps2.setFloat(2, item_id);
+                    ps2.setInt(3, quantity);
+                    ps2.setFloat(4, total_price);
+                    int rowsAffected = ps2.executeUpdate();
+                    result = rowsAffected > 0;
+                } else {
+                    System.out.println("该商品已存在订单");
+                }
+                conn.commit();
             }
-            conn.commit();
         }catch (SQLException e){
             if (conn != null) {
                 conn.rollback(); // 回滚事务

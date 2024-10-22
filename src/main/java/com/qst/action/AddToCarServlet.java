@@ -39,8 +39,8 @@ public class AddToCarServlet extends HttpServlet {
                 session.setAttribute("item_added_" + item_id, true);
                 response.sendRedirect("market.jsp");
             } else {
-                response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-            }
+                // 将反馈信息作为请求参数发送
+                response.sendRedirect("market.jsp?item_id=" + item_id + "&error=exists");            }
         }
     }
 }

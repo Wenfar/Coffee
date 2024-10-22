@@ -29,6 +29,8 @@
     stm2.setString(1, i_category);
     rs1 = stm1.executeQuery();
     rs2 = stm2.executeQuery();
+    String error = request.getParameter("error");
+    String itemIdWithError = request.getParameter("item_id");
 %>
 
 
@@ -105,9 +107,13 @@
                 while (rs2.next()) {
                     String item_id = String.valueOf(rs2.getInt("item_id"));
                     boolean isAdded = session.getAttribute("item_added_" + item_id) != null;
+                    if (error != null && error.equals("exists") && itemIdWithError != null && itemIdWithError.equals(item_id)) {
             %>
-                <img src="<%=rs2.getString("item_image")%>">
-            </a>
+            <script>
+                alert('该商品已存在订单中');
+            </script>
+            <% } %>
+            <img src="<%=rs2.getString("item_image")%>">
             <div class="subjecttextone"><%=rs2.getString("item_name")%></div>
             <div class="subjecttexttwo">￥<%=rs2.getFloat("item_price")%></div>
             <div class="subjecttextfive">库存<%=rs2.getString("item_stock")%></div>
@@ -118,7 +124,7 @@
                 <input type="text" name="quantity" id="quantity" value="0">
                 <button type="button" id="increase">+</button></br>
                 <button type="submit" id="addToCar" data-item-id="<%= rs2.getInt("item_id") %>"
-                        <%= isAdded ? " disabled" : "" %>>
+                    <%= isAdded ? " disabled" : "" %>>
                     <%= isAdded ? "已加入购物车" : "加入购物车" %>
                 </button>
                 <input type="hidden" name="item_id" id="item_id" value="<%= rs2.getInt("item_id") %>">
