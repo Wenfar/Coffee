@@ -22,6 +22,13 @@ public class AddToCarServlet extends HttpServlet {
         String itemIdParam = request.getParameter("item_id");
         String quantityParam = request.getParameter("quantity");
 
+        HttpSession session = request.getSession();
+        int uid = (Integer)session.getAttribute("id");
+//        Integer order_id = (Integer) session.getAttribute("order_id");
+//        if (order_id == null) {
+//            // 如果session中没有order_id，则生成一个新的
+//            session.setAttribute("order_id", order_id);
+//        }
         if (itemIdParam != null && quantityParam != null) {
             int item_id = Integer.parseInt(itemIdParam);
             int quantity = Integer.parseInt(quantityParam);
@@ -29,13 +36,13 @@ public class AddToCarServlet extends HttpServlet {
             boolean isAdd = false;
             if (quantity != 0) {
                 try {
-                    isAdd = addTocarService.addItemToDB(item_id, quantity);
+                    isAdd = addTocarService.addItemToDB(item_id, quantity,uid);
                 } catch (SQLException e) {
                     throw new RuntimeException(e);
                 }
             }
             if (isAdd == true) {
-                HttpSession session = request.getSession();
+                session = request.getSession();
                 session.setAttribute("item_added_" + item_id, true);
                 response.sendRedirect("market.jsp");
             } else {

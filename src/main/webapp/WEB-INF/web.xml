@@ -4,5 +4,12 @@
 
 <web-app>
   <display-name>Archetype Created Web Application</display-name>
-
+<!--  <servlet>-->
+<!--    <servlet-name>showItemsServlet</servlet-name>-->
+<!--    <servlet-class>com.qst.action.ShowItemsServlet</servlet-class>-->
+<!--  </servlet>-->
+<!--  <servlet-mapping>-->
+<!--    <servlet-name>showItemsServlet</servlet-name>-->
+<!--    <url-pattern>/showItems</url-pattern>-->
+<!--  </servlet-mapping>-->
 </web-app>

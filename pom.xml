@@ -1,21 +1,48 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
   <modelVersion>4.0.0</modelVersion>
+
   <groupId>com.qst</groupId>
   <artifactId>coffee</artifactId>
   <packaging>war</packaging>
   <version>1.0-SNAPSHOT</version>
   <name>coffee Maven Webapp</name>
   <url>http://maven.apache.org</url>
+
   <dependencies>
+    <!-- JUnit Dependency for testing -->
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>3.8.1</version>
       <scope>test</scope>
     </dependency>
+
+    <!-- JSTL Dependency for JSP (if needed) -->
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>jstl</artifactId>
+      <version>1.2</version>
+    </dependency>
   </dependencies>
+
   <build>
     <finalName>coffee</finalName>
+
+    <!-- Java 编译器插件配置 -->
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.1</version>  <!-- 与你的 Maven 版本匹配 -->
+        <configuration>
+          <source>17</source>  <!-- 使用 Java 17 编译 -->
+          <target>17</target>  <!-- 生成的字节码目标版本为 Java 17 -->
+        </configuration>
+      </plugin>
+    </plugins>
   </build>
+
 </project>

@@ -83,7 +83,7 @@
     document.getElementById('cartLink').addEventListener('click', function(e) {
         <% if (username != null) { %>
         // 如果用户已登录，跳转到 first.jsp (购物车页面)
-        window.location.href = 'first.jsp';
+        window.location.href = '/coffee/showItems';
         <% } else { %>
         // 如果未登录，弹出提示并跳转到 login.jsp
         alert('请先登录！');

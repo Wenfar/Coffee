@@ -11,7 +11,7 @@ import java.sql.SQLException;
 public class AddItemDaoImpl implements AddItemDao {
 
     @Override
-    public boolean addItem(int item_id, int quantity) throws SQLException {
+    public boolean addItem(int item_id, int quantity ,int uid) throws SQLException {
         boolean result = false;
         Connection conn = null;
         PreparedStatement ps1 = null;
@@ -39,12 +39,14 @@ public class AddItemDaoImpl implements AddItemDao {
                 rsCheck.close();
                 psCheck.close();
                 if (count == 0) {
-                    String sql2 = "INSERT INTO order_item (order_id,item_id, quantity, total_price) VALUES ( ?, ?, ?, ?)"; // 假设order_id是已知的
+                    String sql2 = "INSERT INTO order_item (item_id, quantity, total_price, item_buy, uid) VALUES ( ?, ?, ?, ?, ?)"; // 假设order_id是已知的
                     ps2 = conn.prepareStatement(sql2);
-                    ps2.setInt(1, 1);
-                    ps2.setFloat(2, item_id);
-                    ps2.setInt(3, quantity);
-                    ps2.setFloat(4, total_price);
+
+                    ps2.setFloat(1, item_id);
+                    ps2.setInt(2, quantity);
+                    ps2.setFloat(3, total_price);
+                    ps2.setString(4,"未完成");
+                    ps2.setInt(5,uid);
                     int rowsAffected = ps2.executeUpdate();
                     result = rowsAffected > 0;
                 } else {

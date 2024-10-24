@@ -9,7 +9,7 @@ import java.sql.SQLException;
 public class AddToCarServiceImpl implements AddToCarService {
     private AddItemDao addItemDao = new AddItemDaoImpl();
     @Override
-    public boolean addItemToDB(int item_id, int quantity) throws SQLException {
-        return addItemDao.addItem(item_id,quantity);
+    public boolean addItemToDB(int item_id, int quantity, int uid) throws SQLException {
+        return addItemDao.addItem(item_id,quantity,uid);
     }
 }

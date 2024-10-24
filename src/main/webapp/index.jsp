@@ -16,14 +16,12 @@
     }
 %>
 <div class="menu-bar">
-    <h1 class="logo">lucking coffee</h1>
+    <h1 class="logo">winning coffee</h1>
     <ul>
         <li><a href="index.jsp">首页</a></li>
         <!-- 根据是否登录决定跳转 ,把 market.jsp 链接改成 #，防止在点击时默认跳转。-->
         <li><a href="#" id="marketLink">商品</a><i class="fas fa-caret-down"></i></li>
         <li><a href="#" id="cartLink">购物车</a></li>
-<%--        <li><a href="market.jsp">商品</a><i class="fas fa-caret-down"></i></li>--%>
-<%--        <li><a href="first.jsp">购物车</a></li>--%>
         </li>
 
         <% if (username == null) { %><!-- 未登录时显示登录/注册按钮 -->
@@ -67,7 +65,7 @@
     document.getElementById('cartLink').addEventListener('click', function(e) {
         <% if (username != null) { %>
         // 如果用户已登录，跳转到 first.jsp (购物车页面)
-        window.location.href = 'first.jsp';
+        window.location.href = '/coffee/showItems';
         <% } else { %>
         // 如果未登录，弹出提示并跳转到 login.jsp
         alert('请先登录！');
