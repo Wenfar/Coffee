@@ -1,153 +1,100 @@
-.subject {
-    display: flex;  /* 使用 Flexbox 布局 */
-    justify-content: space-between;  /* 水平方向均匀分布 */
-    flex-wrap: wrap;  /* 如果空间不够，自动换行 */
+.container {
+    display: flex; /* 使用 Flexbox 布局 */
+    flex-direction: row; /* 设置主轴为水平 */
+    /*justify-content: space-between; !* 水平方向均匀分布 *!*/
     background-color: rgba(245, 243, 243, 0.41);
     padding: 40px;
-}
-.subjectone {
-    width: 420px;
-    margin-top: 45px;  /* 上边距，根据需要调整 */
-    padding-left: 35px;
-    margin-right: 20px;
-    border: 2px solid #e7e4e4; /* 设置边框为2px宽度的实线，颜色为深灰色 */
-    border-radius: 12px; /* 添加圆角边框 */
-    box-shadow: 0 0 10px rgba(122, 118, 118, 0.1); /* 添加阴影效果 */
-    cursor: pointer; /* 光标样式为手型 */
-}
-.subjectone img {
-    width: 350px;
-    height: 200px;  /* 高度自适应 */
     margin-top: 30px;
 }
-.subjecttextone{
-    margin-top: 5px;
-    font-size: 32px;
-    font-style: normal;
-    padding-left: 5px;
-}
-.subjecttexttwo{
-    display: inline-block;
-    margin-top: 5px;
-    font-size: 24px;
-    font-style: normal;
-    color: #353a3f;
-    padding-left: 5px;
-}
-.subjecttextthree{
-    margin-top: 5px;
-    font-size: 20px;
-    font-style: normal;
-    margin-bottom: 10px;
-    color: #5b5858;
-    padding-left: 8px;
-}
-.subjecttextfour{
-    display: inline-block;
-    color: #4a4b4b;
-    font-size: 13px;
-    padding-left: 5px;
-}
-.subjecttextfive{
-    margin-top: 5px;
-    font-size: 15px;
-    font-style: normal;
-    margin-bottom: 30px;
-    padding-left: 8px;
-}
 
 
-
-/*!* 全局样式 *!*/
-/*:root {*/
-/*    --color-primary: #ffffff;*/
-/*    --color-white: #100d0d;*/
-/*    --color-black: #ffffff;*/
-/*    --color-black-1: #212b38;*/
-/*    --color-orange: #6c6a6a;*/
-/*}*/
-
-/** {*/
-/*    margin: 0;*/
-/*    padding: 0;*/
-/*    box-sizing: border-box;*/
-/*}*/
-
-/*body {*/
-/*    font-family: sans-serif;*/
-/*    margin: 0;*/
-/*    padding: 0;*/
-/*}*/
-
-/*!* Logo 样式 *!*/
-/*.logo {*/
-/*    color: var(--color-orange);*/
-/*    font-size: 60px;*/
-/*}*/
-
-
-/* 顶部菜单栏样式 */
-.menu-bar {
-    background-color: var(--color-black);
-    height: 70px;
-    width: 100%;
+.category {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 5%;
-    position: fixed;
-    top: 0; /* 确保菜单栏位于屏幕顶部 */
-    z-index: 1000; /* 确保菜单栏在其他内容之上 */
+    flex-direction: column; /* 设置主轴为垂直 */
+    justify-content: flex-start; /* 垂直方向顶部对齐 */
+    background-color: rgba(245, 243, 243, 0.41);
+    padding: 40px;
+    width: 200px; /* 或者您可以设置一个百分比宽度 */
 }
 
-.menu-bar ul {
-    list-style: none;
-    display: flex;
+.subjectq {
+    display: flex; /* 使用 Flexbox 布局 */
+    flex-direction: row; /* 设置主轴为水平 */
+    justify-content: flex-start; /* 水平方向起始对齐 */
+    flex-wrap: wrap; /* 如果空间不够，自动换行 */
+    background-color: rgba(245, 243, 243, 0.41);
+    padding: 40px;
+    margin-left: 200px; /* 设置距离最左侧100px的距离 */
+
+
 }
 
-.menu-bar ul li {
-    padding: 10px 30px;
-    position: relative;
-}
-
-.menu-bar ul li a {
-    font-size: 23px;
-    color: var(--color-white);
-    text-decoration: none;
-    transition: all 0.3s;
-}
-
-.menu-bar ul li button {
-    font-size: 20px;
-    padding: 3px 18px; /* 按钮内边距 */
-    border: none; /* 去除边框 */
-    background-color: #e0cc9b; /* 背景颜色 */
-    color: #100d0d; /* 文字颜色 */
+.subjectoneq {
+    /*width: calc(33.333% - 20px); !* 确保每个项占据三分之一的宽度，减去间距 *!*/
+    margin: 10px; /* 间距，可以根据需要调整 */
+    margin-left: 30px; /* 调整为您需要的左侧外边距 */
+    border: 2px solid #e7e4e4; /* 设置边框为2px宽度的实线，颜色为深灰色 */
+    border-radius: 12px; /* 添加圆角边框 */
+    box-shadow: 0 0 10px rgb(231, 228, 228); /* 添加阴影效果 */
     cursor: pointer; /* 光标样式为手型 */
-    border-radius: 25px; /* 圆角 */
-    transition: background-color 0.3s ease; /* 过渡效果 */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+    padding: 30px;
 }
 
-.menu-bar ul li button:hover {
-    background-color: #88b2ef; /* 鼠标悬停时的背景颜色 */
+.subjecttextone, .subjecttexttwo, .subjecttextfive {
+    font-family: 'Arial', sans-serif; /* 使用更简洁的字体 */
+    color: #333; /* 字体颜色 */
+    margin: 5px 0; /* 上下间距 */
+}
+.subjecttexttwo {
+    font-weight: bold; /* 加粗价格 */
+    font-size: 1.2em; /* 稍微增大价格字体 */
 }
 
-.menu-bar ul li a:hover {
-    color: var(--color-primary);
+.buy_quantity {
+    display: flex; /* 使用 Flexbox 进行布局 */
+    align-items: center; /* 垂直居中对齐 */
+    margin-top: 10px; /* 顶部间距 */
 }
 
-/* 侧边栏样式 */
+.buy_quantity button {
+    background-color: rgba(224, 199, 136, 0.33); /* 按钮背景色 */
+    color: #100d0d; /* 按钮文字颜色 */
+    border: none; /* 去掉边框 */
+    border-radius: 5px; /* 圆角 */
+    padding: 5px 10px; /* 内边距 */
+    cursor: pointer; /* 鼠标悬停样式 */
+    margin: 0 5px; /* 按钮间距 */
+    font-size: 1em; /* 字体大小 */
+}
+
+.buy_quantity button:hover {
+    background-color: #ead48a; /* 悬停时的背景色 */
+}
+
+.buy_quantity input {
+    width: 40px; /* 输入框宽度 */
+    text-align: center; /* 文本居中 */
+    margin: 0 5px; /* 输入框间距 */
+}
+
+
+
+/*最左侧category的布局*/
+.qqqq {
+    display: flex;
+    padding-top: 50px;
+}
+
 .sidebar {
     background-color: rgba(224, 199, 136, 0.33);
     width: 250px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
     padding: 20px;
     position: fixed;
     left: 0; /* 确保侧边栏固定在左侧 */
     height: calc(100vh - 90px); /* 计算侧边栏的高度 */
     overflow-y: auto; /* 超出内容时显示滚动条 */
-    margin-top: -10px;
+    /*margin-top: 30px;*/
 }
 
 .sidebar h2 {
@@ -180,55 +127,171 @@
     background-color: #e0c788;
 }
 
-/* 购物数量样式 */
-.buy_quantity {
-    text-align: center;
+
+
+
+
+/*最顶部的bar，通用*/
+:root{
+    --color-primary: #ffffff;
+    --color-white: #100d0d;
+    --color-black: #ffffff;
+    --color-black-1:#212b38;
+    --color-orange: #6c6a6a;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:sans-serif;
+    margin:0;
+    padding:0;
+}
+.logo{
+    color:var(--color-orange);
+    font-size:60px;
+}
+.menu-bar{
+    background-color:var(--color-black);
+    height:70px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 5%;
+    position: fixed;
+    top: 0; /* 确保菜单栏位于屏幕顶部 */
+    z-index: 1000; /* 确保菜单栏在其他内容之上 */
+}
+.menu-bar ul{
+    list-style:none;
+    display:flex;
+}
+.menu-bar ul li{
+    padding:10px 30px;
+    position:relative;
 }
 
-.buy_quantity button {
-    padding: 10px 20px; /* 设置按钮的内边距 */
-    font-size: 16px;
-    color: white; /* 设置按钮文字颜色 */
-    background-color: #da8c0a; /* 设置按钮背景颜色 */
-    border: none; /* 去除按钮边框 */
-    border-radius: 5px; /* 设置按钮圆角 */
-    cursor: pointer; /* 设置鼠标悬停时的光标样式 */
-    margin-bottom: 10px;
-}
 
-.buy_quantity button:hover {
-    background-color: #0056b3; /* 设置按钮悬停时的背景颜色 */
+/*字体颜色*/
+.menu-bar ul li a{
+    font-size:23px;
+    color:var(--color-white);
+    text-decoration:none;
+    transition:all 0.3s;
 }
-
-.buy_quantity input {
-    width: 50px; /* 设置输入框的宽度 */
-    text-align: center;
-    padding: 10px;
-    margin: 0 10px;
-    font-size: 16px;
-    border: 1px solid #ccc; /* 设置输入框边框 */
-    border-radius: 5px; /* 设置输入框圆角 */
+/*注册登录按钮*/
+.menu-bar ul li button {
+    font-size: 20px;
+    padding: 3px 18px; /* 按钮内边距 */
+    border: none; /* 去除边框 */
+    /*注册登录按钮的背景颜色*/
+    background-color: #e0cc9b; /* 背景颜色 */
+    color: #100d0d; /* 文字颜色 */
+    cursor: pointer; /* 光标样式为手型 */
+    border-radius: 25px; /* 圆角 */
+    transition: background-color 0.3s ease; /* 过渡效果 */
+    /* 阴影效果 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
-
-/* 主要内容容器样式 */
-.container {
-    display: flex; /* 使用 Flexbox 布局 */
-    flex-direction: row; /* 设置主轴为水平 */
-    background-color: rgba(245, 243, 243, 0.41);
-    padding: 40px;
+.menu-bar ul li button:hover {
+    background-color: #88b2ef; /* 鼠标悬停时的背景颜色 */
 }
-
-/* 分类栏样式 */
-.category {
-    display: flex;
-    flex-direction: column; /* 设置主轴为垂直 */
-    justify-content: flex-start; /* 垂直方向顶部对齐 */
-    background-color: rgba(245, 243, 243, 0.41);
-    padding: 40px;
-    width: 200px; /* 或者您可以设置一个百分比宽度 */
+.menu-bar ul li button:focus {
+    outline: none; /* 去除聚焦时的边框 */
+    box-shadow: 0 0 0 3px rgb(255, 255, 255); /* 添加聚焦时的阴影效果 */
 }
-
-/* 内容区样式 */
+.menu-bar ul li a:hover{
+    color:var(--color-primary);
+}
+.fas{
+    float:right;
+    margin-left:10px;
+    padding-top:3px;
+}
+.dropdown-menu{
+    display:none;
+    z-index: 999;
+}
+/*最上面的bar的颜色*/
+.menu-bar ul li:hover .dropdown-menu{
+    display:block;
+    position:absolute;
+    left:0;
+    top:100%;
+    background-color:var(--color-black);
+}
+.menu-bar ul li:hover .dropdown-menu ul{
+    display:block;
+    margin:15px;
+}
+.menu-bar ul li:hover .dropdown-menu ul li{
+    width:120px;
+    padding:10px;
+}
+.slidershow{
+    margin-top:83px;
+    width:100%;
+    height:750px;
+    overflow:hidden;
+}
+.middle{
+    position:absolute;
+    top:37%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+.navigation{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translatex(-50%);
+    display:flex;
+}
+.bar{
+    width:5px;
+    height:1px;
+    border:5px solid #fff;
+    margin:3px;
+    cursor:pointer;
+}
+.bar:hover{
+    background: #ffffff;
+}
+input[name="r"]{
+    position:absolute;
+    visibility:hidden;
+}
+.slides{
+    width:500%;
+    height:100%;
+    display:flex;
+}
+.slide{
+    width:20%;
+    transition:0.6s;
+}
+.slide img{
+    width:100%;
+    height:100%;
+}
+#r1:checked~.s1{
+    margin-left:0;
+}
+#r2:checked~.s1{
+    margin-left:-20%;
+}
+#r3:checked~.s1{
+    margin-left:-40%;
+}
+#r4:checked~.s1{
+    margin-left:-60%;
+}
+#r5:checked~.s1{
+    margin-left:-80%;
+}
 .contentone {
     display: flex;
     justify-content: space-around; /* 让项目在容器中平均分布 */
@@ -237,26 +300,21 @@
     background-color: rgba(245, 243, 243, 0.41);
     padding-bottom: 40px;
 }
-
 .item {
     text-align: center;
     flex: 1; /* 让每个项目平均占据空间 */
     position: relative;
 }
-
 .item img {
     width: 80px; /* 设置图片宽度 */
     display: block; /* 去掉图片默认的行内间距 */
     margin: 40px auto; /* 水平居中 */
 }
-
-/* 介绍文本样式 */
 .textone {
     font-size: 35px;
     font-style: normal;
     padding-bottom: 50px;
 }
-
 .texttwo {
     position: absolute;
     bottom: 10px;
@@ -266,8 +324,70 @@
     font-size: 20px;
     box-sizing: border-box; /* 让 padding 不会影响到宽度 */
 }
+.teacher {
+    padding-left: 20px;
+    padding-top: 35px;
+    padding-bottom: 20px; /* 可选：添加内边距示例 */
+}
+.text {
+    text-align: center; /* 文字居中 */
+    font-size: 40px;
+    font-style: normal;
+    width: 100%;
+    font-weight: bold;
+}
+.introduct{
+    padding-left:80px;
+    display: flex; /* 使用 Flexbox 布局 */
+    flex-wrap: wrap; /* 允许换行 */
+    margin-top: 30px; /* 顶部外边距 */
+    padding-bottom: 16px;
+}
+.intro {
+    display: flex; /* 使用 Flexbox 布局 */
+    flex-wrap: wrap; /* 允许换行 */
+    margin-top: 40px; /* 顶部外边距 */
+    padding-bottom: 16px;
+    margin-left: 80px;
+}
+.aaa{
+    width: 500px;
+    margin-left: 20px;
+}
+.intro img {
+    width: 150px; /* 设置图片宽度 */
+    margin-right: 5px; /* 图片和文字之间的间距 */
+}
 
-/* 结束的样式 */
+.introtextone {
+    font-size: 26px;
+    font-style: normal;
+}
+.introtexttwo {
+    font-size: 18px;
+    font-style: normal;
+    padding-top: 10px;
+}
+.category{
+    display: flex;
+    flex-direction: column;  /* 设置主轴为垂直 */
+    justify-content: space-between;  /* 垂直方向均匀分布 */
+    background-color: rgba(245, 243, 243, 0.41);
+    padding: 40px;
+}
+.collegue {
+    display: flex; /* 使用 Flexbox 布局 */
+    flex-wrap: wrap; /* 允许换行 */
+    margin-top: 50px; /* 顶部外边距 */
+    padding-bottom: 30px;
+    justify-content: center; /* 水平居中对齐 */
+}
+
+.collegue a img {
+    padding: 25px;
+    height: 220px;
+    cursor: pointer; /* 光标样式为手型 */
+}
 .footer {
     background-color: #333;
     color: #fff;

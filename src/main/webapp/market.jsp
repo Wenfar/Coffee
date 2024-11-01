@@ -83,7 +83,7 @@
 </script>
 
 <div class="container">
-    <div class="qqq">
+    <div class="qqqq">
         <div class="sidebar">
             <%while (rs1.next()){%>
             <ul>
@@ -92,8 +92,8 @@
         </div>
     </div>
 
-    <div class="subject">
-        <div class="subjectone">
+    <div class="subjectq">
+
             <%
                 while (rs2.next()) {
                     String item_id = String.valueOf(rs2.getInt("item_id"));
@@ -104,54 +104,50 @@
                 alert('该商品已存在订单中');
             </script>
             <% } %>
-            <img src="picture/<%=rs2.getString("item_image")%>">
+        <div class="subjectoneq">
+            <img src="picture/<%=rs2.getString("item_image")%>" style="width: 300px; height: auto;">
             <div class="subjecttextone"><%=rs2.getString("item_name")%></div>
             <div class="subjecttexttwo">￥<%=rs2.getFloat("item_price")%></div>
             <div class="subjecttextfive">库存<%=rs2.getString("item_stock")%></div>
             <div class="subjecttextfive"><%=rs2.getString("item_describtion")%></div>
             <form action="addToCarServlet" method="post">
                 <div class="buy_quantity">
-                    <button type="button" id="decrease">-</button>
-                    <input type="text" name="quantity" id="quantity" value="0">
-                    <button type="button" id="increase">+</button></br>
-                    <button type="submit" id="addToCar" data-item-id="<%= rs2.getInt("item_id") %>"
-                            <%= isAdded ? " disabled" : "" %>>
+                    <button type="button" class="decrease" data-item-id="<%= rs2.getInt("item_id") %>">-</button>
+                    <input type="text" name="quantity" class="quantity" id="quantity_<%= item_id %>" value="0">
+                    <button type="button" class="increase" data-item-id="<%= rs2.getInt("item_id") %>">+</button><br>
+                    <button type="submit" class="addToCar" data-item-id="<%= rs2.getInt("item_id") %>"
+                            <%= isAdded ? " disabled" : "" %> >
                         <%= isAdded ? "已加入购物车" : "加入购物车" %>
                     </button>
-                    <input type="hidden" name="item_id" id="item_id" value="<%= rs2.getInt("item_id") %>">
+                    <input type="hidden" name="item_id" value="<%= rs2.getInt("item_id") %>">
                 </div>
             </form>
-            <%}%>
         </div>
+            <%}%>
+
     </div>
 
 </div>
 
 <script>
-    const decreaseButton = document.getElementById('decrease');
-    const increaseButton = document.getElementById('increase');
-    const quantityInput = document.getElementById('quantity');
-    function updateQuantity(value) {
-        let currentQuantity = parseInt(quantityInput.value);
-        currentQuantity += value;
-        if (currentQuantity < 0) {
-            currentQuantity = 0;
-        }
-        quantityInput.value = currentQuantity;
-    }
-    increaseButton.addEventListener('click', function() {
-        updateQuantity(1);
+    document.querySelectorAll('.decrease').forEach(button => {
+        button.addEventListener('click', function() {
+            const itemId = this.getAttribute('data-item-id');
+            const quantityInput = document.getElementById('quantity_' + itemId);
+            let currentQuantity = parseInt(quantityInput.value);
+            if (currentQuantity > 0) {
+                quantityInput.value = currentQuantity - 1;
+            }
+        });
     });
-    decreaseButton.addEventListener('click', function() {
-        updateQuantity(-1);
-    });
-    document.addEventListener('DOMContentLoaded', function() {
-        const addToCarButton = document.getElementById('addToCar');
-        if (addToCarButton.disabled) {
-            addToCarButton.onclick = function(event) {
-                event.preventDefault();
-            };
-        }
+
+    document.querySelectorAll('.increase').forEach(button => {
+        button.addEventListener('click', function() {
+            const itemId = this.getAttribute('data-item-id');
+            const quantityInput = document.getElementById('quantity_' + itemId);
+            let currentQuantity = parseInt(quantityInput.value);
+            quantityInput.value = currentQuantity + 1;
+        });
     });
 </script>
 </body>
