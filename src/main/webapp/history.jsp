@@ -90,6 +90,7 @@
             <th>支付时间</th>
             <th>总价</th>
             <th>详情</th>
+            <th>完成情况</th>
         </tr>
         </thead>
         <tbody>
@@ -116,6 +117,13 @@
                     <%}%>
                     </tbody>
                 </table>
+            </td>
+            <td>
+                <% if (order.getOrder_status().equals("制作中")) { %>
+                制作中，请稍后
+                <% } else { %>
+                <%= order.getOrder_status() %>，取餐号为<%= order.getOrder_id()%>
+                <% } %>
             </td>
         </tr>
         <% } %>

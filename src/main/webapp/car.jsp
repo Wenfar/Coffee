@@ -85,24 +85,29 @@
 
 <div class="tableone">
     <form action="OrderCreateServlet" method="post">
+        <table border="1">
+            <thead>
+            <tr><th>名称</th><th>详情</th><th>库存</th><th>总价</th><th>数量</th>
+                <%--            <th>状态</th>--%>
+            </thead>
+            <tbody>
     <%
         List<ItemsInfor> itemsInforList = (List<ItemsInfor>) request.getAttribute("itemsInforList");
         if (itemsInforList == null || itemsInforList.isEmpty()) {
     %>
-    <p>No items available.</p>
+    <tr>
+        <td colspan="5" style="text-align: center;">    <p>购物车为空，请前往<a href="market.jsp">商店</a>购买</p> </td>
+    </tr>
     <%
     } else {
     %>
-    <table border="1">
-        <thead>
-        <tr><th>名称</th><th>详情</th><th>总价</th><th>数量</th><th>状态</th>
-        </thead>
-        <tbody>
+
         <%
             for (ItemsInfor i : itemsInforList) {
         %>
         <tr><td><%= i.getItem_name() %></td>
             <td><%= i.getItem_describtion() %></td>
+            <td><%= i.getItem_stock() %></td>
             <td>
                 <span class="totalPrice" data-price="<%= i.getItem_price() %>"><%= i.getItem_price() * i.getQuantity() %></span>
             </td>
@@ -115,7 +120,7 @@
                 <button type="button" class="increase">+</button>
                 <input type="hidden" name="item_id" value="<%= i.getItem_id() %>">
             </td>
-            <td><%= i.getItem_buy() %></td>
+
         </tr>
         <%
             }
@@ -129,16 +134,20 @@
 <%--                <button type="submit" class="pay_btn">取消订单</button>--%>
             </td>
         </tr>
+        </tfoot>
+        <%
+            }
+        %>
         <tr>
-            <td style="text-align: center"><button type="button" class="history_btn">历史订单</button> </td>
+            <td colspan="5" style="text-align: center"><button type="button" class="history_btn">历史订单</button> </td>
         </tr>
 
-        </tfoot>
+
+
     </table>
-    <%
-        }
-    %>
     </form>
+
+
 </div>
 
 <script>

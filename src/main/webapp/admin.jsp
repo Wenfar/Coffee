@@ -61,6 +61,7 @@
             <ul>
                 <li><a href="orders_admin.jsp">订单管理</a></li>
                 <li><a href="menu_admin.jsp">库存管理</a></li>
+                <li><a href="add_item.jsp">添加商品</a></li>
             </ul>
         </div>
     </div>

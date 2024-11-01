@@ -49,7 +49,7 @@ public class OrderCreateServlet extends HttpServlet {
             return;
         }
         LocalDateTime created_time = LocalDateTime.now();
-        Order order = new Order(uid, order_total_price, created_time, items);
+        Order order = new Order(uid, order_total_price, created_time, "制作中", items);
         OrderCreateToDB orderCreateToDB = new OrderCreateToDB();
 
         try {
@@ -60,6 +60,7 @@ public class OrderCreateServlet extends HttpServlet {
             // 如果订单保存失败，将错误信息设置为请求属性
             response.setContentType("text/html;charset=UTF-8");
             try (PrintWriter out = response.getWriter()) {
+                // 显示库存不足的消息
                 out.println("<script type='text/javascript'>alert('" + e.getMessage() + "'); " +
                         "window.location.href='/coffee/showItems';</script>");
             }

@@ -22,10 +22,10 @@ public class ItemsInforDaoImpl implements ItemsInforDao {
 
         try {
             conn = JDBCUtil.getConnection();
-            String sql1 = "SELECT oi.* FROM order_item oi WHERE oi.uid = ? AND oi.item_buy = ?";
+            String sql1 = "SELECT oi.* FROM order_item oi WHERE oi.uid = ? and oi.order_id is null";
             ps1 = conn.prepareStatement(sql1);
             ps1.setInt(1, uid);
-            ps1.setString(2, "未完成");
+//            ps1.setString(2, "未完成");
             rs1 = ps1.executeQuery();
 
             while (rs1.next()) {
@@ -43,15 +43,15 @@ public class ItemsInforDaoImpl implements ItemsInforDao {
                         itemInfor.setItem_id(item_id);
                         itemInfor.setQuantity(rs1.getInt("quantity"));
                         itemInfor.setTotal_price(rs1.getFloat("total_price"));
-                        itemInfor.setItem_buy(rs1.getString("item_buy"));
+//                        itemInfor.setItem_buy(rs1.getString("item_buy"));
                         itemInfor.setUid(uid);
                         itemInfor.setItem_name(rs2.getString("item_name"));
                         itemInfor.setItem_describtion(rs2.getString("item_describtion"));
                         itemInfor.setItem_price(rs2.getFloat("item_price"));
+                        itemInfor.setItem_stock(rs2.getInt("item_stock"));
 
                         itemsInforList.add(itemInfor);
                     }
-                    // Close the inner query's resources
                     JDBCUtil.close(null, ps2, rs2);
                     ps2 = null;
                     rs2 = null;

@@ -13,9 +13,9 @@ public class AdminDB {
     public static List<Order> searchByuid(int uid) throws SQLException {
         List<Order> orderList = new ArrayList<>();
         List<ItemsInfor> itemsInforList = new ArrayList<>();
-        String sqlOrderItem = "SELECT order_id, item_id, quantity, total_price, item_buy FROM order_item WHERE uid = ?";
+        String sqlOrderItem = "SELECT order_id, item_id, quantity, total_price FROM order_item WHERE uid = ?";
         String sqlMenu = "SELECT item_name, item_price, item_describtion FROM menu WHERE item_id = ?";
-        String sqlOrder = "SELECT order_total_price, created_time FROM orders WHERE order_id = ?";
+        String sqlOrder = "SELECT order_total_price, created_time, order_status FROM orders WHERE order_id = ?";
 
         try (Connection conn = JDBCUtil.getConnection();
              PreparedStatement psOrderItem = conn.prepareStatement(sqlOrderItem);
@@ -29,7 +29,6 @@ public class AdminDB {
                 int item_id = rsOrderItem.getInt("item_id");
                 int quantity = rsOrderItem.getInt("quantity");
                 float total_price = rsOrderItem.getFloat("total_price");
-                String item_buy = rsOrderItem.getString("item_buy");
 
                 //查询menu表
                 psMenu.setInt(1, item_id);
@@ -50,26 +49,22 @@ public class AdminDB {
                 itemInfor.setItem_price(item_price);
                 itemInfor.setItem_describtion(item_describtion);
                 itemInfor.setQuantity(quantity);
-                itemInfor.setItem_buy(item_buy);
                 itemsInforList.add(itemInfor);
 
                 // 如果 item_buy 为“已完成”，查询 orders 表
-                if ("已完成".equals(item_buy)) {
+
                     psOrder.setInt(1, order_id);
                     ResultSet rsOrder = psOrder.executeQuery();
                     if (rsOrder.next()) {
                         float order_total_price = rsOrder.getFloat("order_total_price");
                         LocalDateTime created_time = rsOrder.getTimestamp("created_time").toLocalDateTime();
+                        String order_status = rsOrder.getString("order_status");
 
-                        Order order = new Order(uid, order_total_price, created_time, itemsInforList);
+                        Order order = new Order(uid, order_total_price, created_time, order_status, itemsInforList);
                         order.setOrder_id(order_id);
                         orderList.add(order);
                     }
-                } else {
-                    Order order = new Order(uid, 0, null, itemsInforList);
-                    order.setOrder_id(null);
-                    orderList.add(order);
-                }
+
             }
         }catch (SQLException e) {
             e.printStackTrace();

@@ -81,28 +81,35 @@
         <div class="sidebar">
             <ul>
                 <li><a href="orders_admin.jsp">订单管理</a></li>
-                <li><a href="menu_admin.jsp">库存管理</a></li>
+                <li><a href="menu_admin.jsp">商品管理</a></li>
+                <li><a href="add_item.jsp">添加商品</a></li>
             </ul>
         </div>
     </div>
 
-    <div class="subject">
-        <div class="subjectone">
+
+    <div class="subjectq">
             <%
                 while (rs1.next()) {
-                    String item_id = String.valueOf(rs1.getInt("item_id"));
-                    if (error != null && error.equals("exists") && itemIdWithError != null && itemIdWithError.equals(item_id)) {
+//                    String item_id = String.valueOf(rs1.getInt("item_id"));
             %>
-            <% } %>
+        <div class="subjectoneq">
         <form action="menuAdmin" method="post">
-            <div>
-                <img src="picture/<%=rs1.getString("item_image")%>"></br>
-                商品名称：<input name="item_name" value="<%=rs1.getString("item_name")%>"/></br>
-                商品分类：<input name="item_category" value="<%=rs1.getString("item_category")%>"/></br>
-                单价：￥<input name="item_price" value="<%=rs1.getString("item_price")%>"/></br>
-                库存：<input name="item_stock" value="<%=rs1.getString("item_stock")%>"/></br>
-                描述：<input name="item_describtion" value="<%=rs1.getString("item_describtion")%>"/></br>
-
+                <img src="picture/<%=rs1.getString("item_image")%>" style="width: 300px; height: auto;">
+                <div class="subjecttextone">
+                    商品名称：<input name="item_name" value="<%=rs1.getString("item_name")%>"/>
+                </div>
+                <div class="subjecttextone">
+                    商品分类：<input name="item_category" value="<%=rs1.getString("item_category")%>"/>
+                </div>
+                <div class="subjecttexttwo">
+                    单价：￥<input name="item_price" value="<%=rs1.getString("item_price")%>"/>
+                </div>
+            <div class="subjecttextfive">
+                库存：<input name="item_stock" value="<%=rs1.getString("item_stock")%>"/>
+            </div>
+            <div class="subjecttextfive">
+                描述：<input name="item_describtion" value="<%=rs1.getString("item_describtion")%>"/>
             </div>
             <div>
                 <button type="submit" value="modify_btn" name="action">确定修改</button>
@@ -110,12 +117,10 @@
             </div>
             <input type="hidden" name="item_id" value="<%=rs1.getString("item_id")%>">
         </form>
+        </div>
             <%}%>
-        </div>
 
-        <div>
-            <a href="add_item.jsp">点击添加商品</a>
-        </div>
+
     </div>
 
 </div>

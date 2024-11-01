@@ -7,8 +7,9 @@ public class ItemsInfor {
     private String item_describtion;
     private int quantity;
     private Float total_price;
-    private String item_buy;
+//    private String item_buy;
     private int item_id;
+    private int item_stock;
 
 
     public ItemsInfor() {
@@ -18,8 +19,16 @@ public class ItemsInfor {
         this.item_describtion = item_describtion;
         this.quantity = quantity;
         this.total_price = total_price;
-        this.item_buy = item_buy;
         this.item_id = item_id;
+        this.item_stock = item_stock;
+    }
+
+    public int getItem_stock() {
+        return item_stock;
+    }
+
+    public void setItem_stock(int item_stock) {
+        this.item_stock = item_stock;
     }
 
     public int getUid() {
@@ -70,13 +79,7 @@ public class ItemsInfor {
         this.total_price = total_price;
     }
 
-    public String getItem_buy() {
-        return item_buy;
-    }
 
-    public void setItem_buy(String item_buy) {
-        this.item_buy = item_buy;
-    }
 
     public int getItem_id() {
         return item_id;
@@ -94,7 +97,6 @@ public class ItemsInfor {
                 ", item_describtion=" + item_describtion + '\'' +
                 ", quantity=" + quantity + '\'' +
                 ", total_price=" + total_price + '\'' +
-                ", item_buy=" + item_buy + '\'' +
                 ", item_id=" + item_id + '\'' +
                 '}';
 

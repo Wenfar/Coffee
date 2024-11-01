@@ -97,17 +97,6 @@
                     List<Order> orderList = (List<Order>) request.getAttribute("orderList");
                     if (orderList != null && !orderList.isEmpty()) {
                         for (Order order : orderList) {
-                            boolean allPaid = true; // 默认假设订单全部已支付
-                            for (ItemsInfor item : order.getOrderItems()) {
-                                if ("未支付".equals(item.getItem_buy())) { // 检查是否有未支付的商品
-                                    allPaid = false; // 如果有未支付的商品，设置为未支付
-                                    break; // 找到一个未支付的商品后，提前退出循环
-                                }
-                            }
-                            String paymentStatus = allPaid ? "已支付" : "未支付"; // 根据检查结果设置支付状态
-
-                            // 如果全部商品已支付，显示订单信息
-                            if (allPaid) {
                 %>
                 <tr>
                     <td><%= order.getOrder_id() %></td>
@@ -135,44 +124,10 @@
                             </tbody>
                         </table>
                     </td>
-                    <td><%= paymentStatus %></td>
-                </tr>
-                <%
-                } else { // 否则只显示详情
-                %>
-                <tr>
-                    <td colspan="3">订单未完成支付</td>
-                    <td>
-                        <table>
-                            <thead>
-                            <tr>
-                                <th>数量</th>
-                                <th>商品名</th>
-                                <th>单价</th>
-                                <th>描述</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <% for (ItemsInfor item : order.getOrderItems()) { %>
-                            <tr>
-                                <td><%= item.getQuantity() %></td>
-                                <td><%= item.getItem_name() %></td>
-                                <td><%= item.getItem_price() %></td>
-                                <td><%= item.getItem_describtion() %></td>
-                            </tr>
-                            <% } %>
-                            </tbody>
-                        </table>
-                    </td>
-                    <td><%= paymentStatus %></td>
+                    <td><%= order.getOrder_status() %></td>
                 </tr>
                 <%
                         }
-                    }
-                } else {
-                %>
-                <tr><td colspan="5">无订单数据。</td></tr>
-                <%
                     }
                 %>
                 </tbody>

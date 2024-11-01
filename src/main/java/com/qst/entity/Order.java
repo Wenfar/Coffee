@@ -9,13 +9,15 @@ public class Order {
     private float order_total_price;
     private LocalDateTime created_time;
     private List<ItemsInfor> orderItems;  // 可以继续使用 ItemsInfor 表示订单项
+    private String order_status;
 
     // 构造方法
-    public Order(int uid, float order_total_price, LocalDateTime created_time, List<ItemsInfor> orderItems) {
+    public Order(int uid, float order_total_price, LocalDateTime created_time, String order_status, List<ItemsInfor> orderItems) {
         this.uid = uid;
         this.orderItems = orderItems;
         this.created_time = created_time;
         this.order_total_price = order_total_price;
+        this.order_status = order_status;
 
     }
 
@@ -72,4 +74,11 @@ public class Order {
         this.orderItems = orderItems;
     }
 
+    public String getOrder_status() {
+        return order_status;
+    }
+
+    public void setOrder_status(String order_status) {
+        this.order_status = order_status;
+    }
 }
