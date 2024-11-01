@@ -7,19 +7,25 @@
 <head>
     <title>购物车</title>
 </head>
-<body>
-<%--<link href="css/market.css" type="text/css" rel="stylesheet" />--%>
 <link href="css/main.css" type="text/css" rel="stylesheet" />
-<link href="css/car.css"  type="text/css" rel="stylesheet">
+<link href="css/car.css"  type="text/css" rel="stylesheet" />
+<body>
 <%// 检查是否有登录的用户
     session = request.getSession(false);
     String username = null;
     if (session != null) {
         username = (String) session.getAttribute("username");
     }
-
 %>
-
+<%
+    String errorMessage = (String) request.getAttribute("errorMessage");
+    if (errorMessage != null && !errorMessage.isEmpty()) {
+%>
+<h2>发生错误：</h2>
+<p><%= errorMessage %></p>
+<%
+    }
+%>
 <div class="menu-bar">
     <h1 class="logo">lucking coffee</h1>
     <ul>
@@ -78,6 +84,7 @@
 </script>
 
 <div class="tableone">
+    <form action="OrderCreateServlet" method="post">
     <%
         List<ItemsInfor> itemsInforList = (List<ItemsInfor>) request.getAttribute("itemsInforList");
         if (itemsInforList == null || itemsInforList.isEmpty()) {
@@ -88,7 +95,7 @@
     %>
     <table border="1">
         <thead>
-        <tr><th>名称</th><th>详情</th><th>总价</th><th>数量</th></tr>
+        <tr><th>名称</th><th>详情</th><th>总价</th><th>数量</th><th>状态</th>
         </thead>
         <tbody>
         <%
@@ -96,21 +103,42 @@
         %>
         <tr><td><%= i.getItem_name() %></td>
             <td><%= i.getItem_describtion() %></td>
-            <td><%= i.getTotal_price() %></td>
+            <td>
+                <span class="totalPrice" data-price="<%= i.getItem_price() %>"><%= i.getItem_price() * i.getQuantity() %></span>
+            </td>
+
+            <input type="hidden" name="new_total_price" class="totalPriceInput" value="<%= i.getItem_price() * i.getQuantity() %>">
+            <input type="hidden" name="uid" value="<%= (Integer)session.getAttribute("id") %>">
             <td>
                 <button type="button" class="decrease">-</button>
-                <input type="text" name="quantity" class="quantity" value="0">
+                <input type="text" name="new_quantity" class="quantity" value="<%= i.getQuantity() %>" style="width: 50px; text-align: center;" readonly>
                 <button type="button" class="increase">+</button>
+                <input type="hidden" name="item_id" value="<%= i.getItem_id() %>">
             </td>
+            <td><%= i.getItem_buy() %></td>
         </tr>
         <%
             }
         %>
         </tbody>
+        <!-- 表格底部（tfoot） -->
+        <tfoot>
+        <tr>
+            <td colspan="5" style="text-align: center;">
+                <button type="submit" class="pay_btn" id="createOrder">创建订单</button>
+<%--                <button type="submit" class="pay_btn">取消订单</button>--%>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: center"><button type="button" class="history_btn">历史订单</button> </td>
+        </tr>
+
+        </tfoot>
     </table>
     <%
         }
     %>
+    </form>
 </div>
 
 <script>
@@ -119,12 +147,25 @@
     const decreaseButtons = document.querySelectorAll('.decrease');
     const quantityInputs = document.querySelectorAll('.quantity');
 
-    // 为每个增加按钮添加点击事件
+    // 获取所有的 increase, decrease 按钮、数量输入框和总价元素
+    const totalPriceElements = document.querySelectorAll('.totalPrice');
+    const totalPriceInputs = document.querySelectorAll('input[name="new_total_price"]');
+
+    // 更新每个商品的总价
+    function updateTotalPrice(index) {
+        let quantity = parseInt(quantityInputs[index].value);
+        let itemPrice = parseFloat(totalPriceElements[index].getAttribute('data-price')); // 获取单价
+        let newTotalPrice = quantity * itemPrice;
+        totalPriceElements[index].innerText = newTotalPrice.toFixed(2);  // 更新总价显示
+        totalPriceInputs[index].value = newTotalPrice.toFixed(2);  // 更新隐藏的总价输入框
+    }
+
     increaseButtons.forEach((button, index) => {
         button.addEventListener('click', function() {
             let currentQuantity = parseInt(quantityInputs[index].value);
             currentQuantity += 1;
             quantityInputs[index].value = currentQuantity;
+            updateTotalPrice(index);  // 更新总价
         });
     });
 
@@ -137,6 +178,17 @@
                 currentQuantity = 0;
             }
             quantityInputs[index].value = currentQuantity;
+            updateTotalPrice(index);  // 更新总价
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // 获取按钮元素
+        var historyButton = document.querySelector('.history_btn');
+        // 为按钮添加点击事件监听器
+        historyButton.addEventListener('click', function() {
+            // 改变浏览器的当前位置到history.jsp
+            window.location.href = 'history.jsp';
         });
     });
 </script>

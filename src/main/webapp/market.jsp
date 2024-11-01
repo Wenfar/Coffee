@@ -6,9 +6,9 @@
 <html>
 <head>
     <title>商品浏览</title>
+    <link href="css/market.css" type="text/css" rel="stylesheet" />
 </head>
 <body>
-<link href="css/market.css" type="text/css" rel="stylesheet" />
 <%// 检查是否有登录的用户
     session = request.getSession(false);
     String username = null;
@@ -33,19 +33,13 @@
     String itemIdWithError = request.getParameter("item_id");
 %>
 
-
 <div class="menu-bar">
     <h1 class="logo">lucking coffee</h1>
     <ul>
         <li><a href="index.jsp">首页</a></li>
-        <!-- 根据是否登录决定跳转 ,把 market.jsp 链接改成 #，防止在点击时默认跳转。-->
         <li><a href="#" id="marketLink">商品</a><i class="fas fa-caret-down"></i></li>
         <li><a href="#" id="cartLink">购物车</a></li>
-        <%--        <li><a href="market.jsp">商品</a><i class="fas fa-caret-down"></i></li>--%>
-        <%--        <li><a href="first.jsp">购物车</a></li>--%>
-        </li>
-
-        <% if (username == null) { %><!-- 未登录时显示登录/注册按钮 -->
+        <% if (username == null) { %>
         <li>
             <button id="loginRegisterButton" type="button">登录/注册</button>
             <script>
@@ -55,7 +49,7 @@
             </script>
         </li>
         <% } else { %>
-        <li><!-- 已登录时显示用户名和退出按钮 -->
+        <li>
             <button type="button"><%= username %></button>
         </li>
         <li>
@@ -72,20 +66,16 @@
 <script>
     document.getElementById('marketLink').addEventListener('click', function(e) {
         <% if (username != null) { %>
-        // 如果用户已登录，跳转到 market.jsp
         window.location.href = 'market.jsp';
         <% } else { %>
-        // 如果未登录，弹出提示并跳转到 login.jsp
         alert('请先登录！');
         window.location.href = 'login.jsp';
         <% } %>
     });
     document.getElementById('cartLink').addEventListener('click', function(e) {
         <% if (username != null) { %>
-        // 如果用户已登录，跳转到 first.jsp (购物车页面)
         window.location.href = '/coffee/showItems';
         <% } else { %>
-        // 如果未登录，弹出提示并跳转到 login.jsp
         alert('请先登录！');
         window.location.href = 'login.jsp';
         <% } %>
@@ -101,6 +91,7 @@
             </ul>  <%}%>
         </div>
     </div>
+
     <div class="subject">
         <div class="subjectone">
             <%
@@ -113,22 +104,22 @@
                 alert('该商品已存在订单中');
             </script>
             <% } %>
-            <img src="<%=rs2.getString("item_image")%>">
+            <img src="picture/<%=rs2.getString("item_image")%>">
             <div class="subjecttextone"><%=rs2.getString("item_name")%></div>
             <div class="subjecttexttwo">￥<%=rs2.getFloat("item_price")%></div>
             <div class="subjecttextfive">库存<%=rs2.getString("item_stock")%></div>
             <div class="subjecttextfive"><%=rs2.getString("item_describtion")%></div>
             <form action="addToCarServlet" method="post">
-            <div class="buy_quantity">
-                <button type="button" id="decrease">-</button>
-                <input type="text" name="quantity" id="quantity" value="0">
-                <button type="button" id="increase">+</button></br>
-                <button type="submit" id="addToCar" data-item-id="<%= rs2.getInt("item_id") %>"
-                    <%= isAdded ? " disabled" : "" %>>
-                    <%= isAdded ? "已加入购物车" : "加入购物车" %>
-                </button>
-                <input type="hidden" name="item_id" id="item_id" value="<%= rs2.getInt("item_id") %>">
-            </div>
+                <div class="buy_quantity">
+                    <button type="button" id="decrease">-</button>
+                    <input type="text" name="quantity" id="quantity" value="0">
+                    <button type="button" id="increase">+</button></br>
+                    <button type="submit" id="addToCar" data-item-id="<%= rs2.getInt("item_id") %>"
+                            <%= isAdded ? " disabled" : "" %>>
+                        <%= isAdded ? "已加入购物车" : "加入购物车" %>
+                    </button>
+                    <input type="hidden" name="item_id" id="item_id" value="<%= rs2.getInt("item_id") %>">
+                </div>
             </form>
             <%}%>
         </div>
@@ -137,25 +128,20 @@
 </div>
 
 <script>
-    // 获取按钮和输入框元素
     const decreaseButton = document.getElementById('decrease');
     const increaseButton = document.getElementById('increase');
     const quantityInput = document.getElementById('quantity');
-    // const addTocarButton = document.getElementById('addToCar');
-    // 定义一个函数来更新数量
     function updateQuantity(value) {
         let currentQuantity = parseInt(quantityInput.value);
         currentQuantity += value;
-        // 确保数量不会小于0
         if (currentQuantity < 0) {
             currentQuantity = 0;
         }
         quantityInput.value = currentQuantity;
     }
-    //定义一个函数将商品加入购物车
-    // 为增加、减少按钮添加点击事件监听器
     increaseButton.addEventListener('click', function() {
-        updateQuantity(1);});
+        updateQuantity(1);
+    });
     decreaseButton.addEventListener('click', function() {
         updateQuantity(-1);
     });
@@ -167,8 +153,6 @@
             };
         }
     });
-
-
 </script>
 </body>
 </html>

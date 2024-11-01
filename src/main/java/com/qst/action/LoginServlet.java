@@ -37,13 +37,13 @@ public class LoginServlet extends HttpServlet {
                 String loginPageUrl;
                 switch (identify) {
                     case "admin_identify":
-                        loginPageUrl = "http://localhost:8080/coffee/login_admin.jsp"; // 管理者登录页面
+                        loginPageUrl = "/coffee/login_admin.jsp"; // 管理者登录页面
                         break;
                     case "user_identify":
-                        loginPageUrl = "http://localhost:8080/coffee/login_user.jsp"; // 学生登录页面
+                        loginPageUrl = "/coffee/login_user.jsp"; // 学生登录页面
                         break;
                     default:
-                        loginPageUrl = "http://localhost:8080/coffee/login.jsp"; // 默认跳转到通用登录页面
+                        loginPageUrl = "/coffee/login.jsp"; // 默认跳转到通用登录页面
                 }
                 out.println("<script type='text/javascript'>alert('该用户不存在或者密码错误'); window.location.href='" + loginPageUrl + "';</script>");
             } else {
@@ -58,13 +58,13 @@ public class LoginServlet extends HttpServlet {
                 // 登录成功，统一跳转到一个页面，例如 dashboard.jsp
                 switch (identify) {
                     case "admin_identify":
-                        successPageUrl = "http://localhost:8080/users/list"; // 管理者登录页面
+                        successPageUrl = "/coffee/admin.jsp"; // 管理者登录页面
                         break;
                     case "user_identify":
-                        successPageUrl = "http://localhost:8080/coffee/index.jsp"; // 学生登录页面
+                        successPageUrl = "/coffee/index.jsp"; // 学生登录页面
                         break;
                 }
-                // 登录成功后的统一页面 = "http://localhost:8080/home.jsp"
+
                 out.println("<script type='text/javascript'>alert('欢迎登录 " + ((Users) users).getUsername() + "'); window.location.href='" + successPageUrl + "';</script>");
             }
         } catch (ClassNotFoundException e) {

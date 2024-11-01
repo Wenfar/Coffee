@@ -24,11 +24,6 @@ public class AddToCarServlet extends HttpServlet {
 
         HttpSession session = request.getSession();
         int uid = (Integer)session.getAttribute("id");
-//        Integer order_id = (Integer) session.getAttribute("order_id");
-//        if (order_id == null) {
-//            // 如果session中没有order_id，则生成一个新的
-//            session.setAttribute("order_id", order_id);
-//        }
         if (itemIdParam != null && quantityParam != null) {
             int item_id = Integer.parseInt(itemIdParam);
             int quantity = Integer.parseInt(quantityParam);

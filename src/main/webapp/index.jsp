@@ -81,20 +81,36 @@
         <input type="radio" name="r" id="r3">
         <input type="radio" name="r" id="r4">
         <input type="radio" name="r" id="r5">
+<%--        <div class="slide s1">--%>
+<%--            <img src="picture/bear.png" alt="">--%>
+<%--        </div>--%>
+<%--        <div class="slide">--%>
+<%--            <img src="picture/big_logo.png" alt="">--%>
+<%--        </div>--%>
+<%--        <div class="slide">--%>
+<%--            <img src="picture/hand.png" alt="">--%>
+<%--        </div>--%>
+<%--        <div class="slide">--%>
+<%--            <img src="picture/men.png" alt="">--%>
+<%--        </div>--%>
+<%--        <div class="slide">--%>
+<%--            <img src="picture/bear2.png" alt="">--%>
+<%--        </div>--%>
+
         <div class="slide s1">
-            <img src="picture/bear.png" alt="">
+            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png?response-content-disposition=inline&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEPP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCIBn4xkVJZrDJF84XiY9UjeKnwywHLbO80GfWDNg%2FL8PzAiA25Tn6uTplvB92HfMcTzBEUM3ToHw1mOuD1VFiLjl5AyrOAwhsEAAaDDIzODIwMjA0NTMwNyIMbaTAHm65tu9YBuKiKqsDkXnZ41v3kqynS%2BJmFhZ05%2BQwZKOMqjISa4J18tJ%2B%2F6iZjDazlDFeA1BkXyKroi%2F%2FER70lDDPnIyViqKEFxmDa32SwuS5CocHnsn2i8dwPUuMgNeHE%2FmrsV%2FFRJva4OaVX9G51eJNL2OHuIjI922T%2FCCV87eZneMkkIa%2FXLteBh5oOGzOmgL%2FqwNcZBFfCAoUsLPRP%2BGGSzUxZKriSV6oDmbT%2FVMIBvHGDZLUTD9BcyphIsX4RJqruXtnBQs4ErewzwGdumvsU77EhSRGBN8nIs%2BZVa5wIJx3DFy9t%2FsntYykyXCCQA1C4eawW07zQX6mGKEA6fAT33f6OJGQe46MSKAnMRumdYA8%2F1MeSoSfoq%2Fw9Jcet3pvXnpbwjzmfFL5RqyDnk%2FxJzn9zFJam6XE4NjcqXe4N4mlRFrQINsDll3%2FYlAsSH%2BlCBaaHZcYoHYLEwSVRQW5X9%2FR8hfuDAkngKEdyLgQDtwjhA3d32WZbCOLUxthvGx%2FSjscY78qDcLBpkxfwxHPocu45s7LErq%2FURdP0TAtqyPMzi9DuXTKrpuQPg%2Fs3dVubkKZOTC2%2FYW5Bjq4ArVWC03H2p%2BgTYrE7JxkEb4Jr8Z%2BtJLUsAatTCEN0SFnumr6xTrbPFAdUpPtMpnEBcYl%2FRIMPXoXJDD3yhXgmdFhRjacpe9BlWaChb7peaZYCXFajKiwu9isNbhEnyxWDH%2FlkHKt3YJIC%2BVsCs8%2FJVHZg75cUvNnHtUwa9Lry5YHz54HTBJUox%2BjAp5VSaciw5BpRHyahBoQBNFP2F3C42UFB7%2F73e7ZgWtblD%2BBibZJwJkMGPs3yGfuwuAdVxcxCw9BleBeB6MF%2Bf3jSf0KdHaKUWDl9yO1via%2BQWePbokx8afj2oupRD4nWfRn37XrSkepilOJ%2B%2FUtk0duAeF2nhhSLJtB0dIh%2BfBk09jBBq6n7PR1msNvHNZ4ID4EWYZTETJ1GZbZMkQYijr91zYs3yKNlkr4HJJQcw%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIATO5PSYN5QKXBYY6B%2F20241030%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20241030T025032Z&X-Amz-Expires=43200&X-Amz-SignedHeaders=host&X-Amz-Signature=904d83369023b41b568ad09924fb4554fa265fbac3dab446033f61f4cbe61eb4" alt="">
         </div>
         <div class="slide">
-            <img src="picture/big_logo.png" alt="">
+            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png?response-content-disposition=inline&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEPP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCIBn4xkVJZrDJF84XiY9UjeKnwywHLbO80GfWDNg%2FL8PzAiA25Tn6uTplvB92HfMcTzBEUM3ToHw1mOuD1VFiLjl5AyrOAwhsEAAaDDIzODIwMjA0NTMwNyIMbaTAHm65tu9YBuKiKqsDkXnZ41v3kqynS%2BJmFhZ05%2BQwZKOMqjISa4J18tJ%2B%2F6iZjDazlDFeA1BkXyKroi%2F%2FER70lDDPnIyViqKEFxmDa32SwuS5CocHnsn2i8dwPUuMgNeHE%2FmrsV%2FFRJva4OaVX9G51eJNL2OHuIjI922T%2FCCV87eZneMkkIa%2FXLteBh5oOGzOmgL%2FqwNcZBFfCAoUsLPRP%2BGGSzUxZKriSV6oDmbT%2FVMIBvHGDZLUTD9BcyphIsX4RJqruXtnBQs4ErewzwGdumvsU77EhSRGBN8nIs%2BZVa5wIJx3DFy9t%2FsntYykyXCCQA1C4eawW07zQX6mGKEA6fAT33f6OJGQe46MSKAnMRumdYA8%2F1MeSoSfoq%2Fw9Jcet3pvXnpbwjzmfFL5RqyDnk%2FxJzn9zFJam6XE4NjcqXe4N4mlRFrQINsDll3%2FYlAsSH%2BlCBaaHZcYoHYLEwSVRQW5X9%2FR8hfuDAkngKEdyLgQDtwjhA3d32WZbCOLUxthvGx%2FSjscY78qDcLBpkxfwxHPocu45s7LErq%2FURdP0TAtqyPMzi9DuXTKrpuQPg%2Fs3dVubkKZOTC2%2FYW5Bjq4ArVWC03H2p%2BgTYrE7JxkEb4Jr8Z%2BtJLUsAatTCEN0SFnumr6xTrbPFAdUpPtMpnEBcYl%2FRIMPXoXJDD3yhXgmdFhRjacpe9BlWaChb7peaZYCXFajKiwu9isNbhEnyxWDH%2FlkHKt3YJIC%2BVsCs8%2FJVHZg75cUvNnHtUwa9Lry5YHz54HTBJUox%2BjAp5VSaciw5BpRHyahBoQBNFP2F3C42UFB7%2F73e7ZgWtblD%2BBibZJwJkMGPs3yGfuwuAdVxcxCw9BleBeB6MF%2Bf3jSf0KdHaKUWDl9yO1via%2BQWePbokx8afj2oupRD4nWfRn37XrSkepilOJ%2B%2FUtk0duAeF2nhhSLJtB0dIh%2BfBk09jBBq6n7PR1msNvHNZ4ID4EWYZTETJ1GZbZMkQYijr91zYs3yKNlkr4HJJQcw%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIATO5PSYN5QKXBYY6B%2F20241030%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20241030T025032Z&X-Amz-Expires=43200&X-Amz-SignedHeaders=host&X-Amz-Signature=904d83369023b41b568ad09924fb4554fa265fbac3dab446033f61f4cbe61eb4" alt="">
         </div>
         <div class="slide">
-            <img src="picture/hand.png" alt="">
+            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png" alt="">
         </div>
         <div class="slide">
-            <img src="picture/men.png" alt="">
+            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png" alt="">
         </div>
         <div class="slide">
-            <img src="picture/bear2.png" alt="">
+            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png?response-content-disposition=inline&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEPP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCIBn4xkVJZrDJF84XiY9UjeKnwywHLbO80GfWDNg%2FL8PzAiA25Tn6uTplvB92HfMcTzBEUM3ToHw1mOuD1VFiLjl5AyrOAwhsEAAaDDIzODIwMjA0NTMwNyIMbaTAHm65tu9YBuKiKqsDkXnZ41v3kqynS%2BJmFhZ05%2BQwZKOMqjISa4J18tJ%2B%2F6iZjDazlDFeA1BkXyKroi%2F%2FER70lDDPnIyViqKEFxmDa32SwuS5CocHnsn2i8dwPUuMgNeHE%2FmrsV%2FFRJva4OaVX9G51eJNL2OHuIjI922T%2FCCV87eZneMkkIa%2FXLteBh5oOGzOmgL%2FqwNcZBFfCAoUsLPRP%2BGGSzUxZKriSV6oDmbT%2FVMIBvHGDZLUTD9BcyphIsX4RJqruXtnBQs4ErewzwGdumvsU77EhSRGBN8nIs%2BZVa5wIJx3DFy9t%2FsntYykyXCCQA1C4eawW07zQX6mGKEA6fAT33f6OJGQe46MSKAnMRumdYA8%2F1MeSoSfoq%2Fw9Jcet3pvXnpbwjzmfFL5RqyDnk%2FxJzn9zFJam6XE4NjcqXe4N4mlRFrQINsDll3%2FYlAsSH%2BlCBaaHZcYoHYLEwSVRQW5X9%2FR8hfuDAkngKEdyLgQDtwjhA3d32WZbCOLUxthvGx%2FSjscY78qDcLBpkxfwxHPocu45s7LErq%2FURdP0TAtqyPMzi9DuXTKrpuQPg%2Fs3dVubkKZOTC2%2FYW5Bjq4ArVWC03H2p%2BgTYrE7JxkEb4Jr8Z%2BtJLUsAatTCEN0SFnumr6xTrbPFAdUpPtMpnEBcYl%2FRIMPXoXJDD3yhXgmdFhRjacpe9BlWaChb7peaZYCXFajKiwu9isNbhEnyxWDH%2FlkHKt3YJIC%2BVsCs8%2FJVHZg75cUvNnHtUwa9Lry5YHz54HTBJUox%2BjAp5VSaciw5BpRHyahBoQBNFP2F3C42UFB7%2F73e7ZgWtblD%2BBibZJwJkMGPs3yGfuwuAdVxcxCw9BleBeB6MF%2Bf3jSf0KdHaKUWDl9yO1via%2BQWePbokx8afj2oupRD4nWfRn37XrSkepilOJ%2B%2FUtk0duAeF2nhhSLJtB0dIh%2BfBk09jBBq6n7PR1msNvHNZ4ID4EWYZTETJ1GZbZMkQYijr91zYs3yKNlkr4HJJQcw%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIATO5PSYN5QKXBYY6B%2F20241030%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20241030T025032Z&X-Amz-Expires=43200&X-Amz-SignedHeaders=host&X-Amz-Signature=904d83369023b41b568ad09924fb4554fa265fbac3dab446033f61f4cbe61eb4" alt="">
         </div>
 
     </div>

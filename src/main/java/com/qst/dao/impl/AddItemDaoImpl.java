@@ -28,7 +28,7 @@ public class AddItemDaoImpl implements AddItemDao {
                 float item_price = rs1.getFloat("item_price"); // 使用getFloat
                 float total_price = quantity * item_price;
 // 检查order_item中是否已经存在相同的item_id和order_id
-                String sqlCheck = "SELECT COUNT(*) FROM order_item WHERE item_id = ?";
+                String sqlCheck = "SELECT COUNT(*) FROM order_item WHERE item_id = ? and item_buy <> '已完成'";
                 PreparedStatement psCheck = conn.prepareStatement(sqlCheck);
                 psCheck.setInt(1, item_id);
                 ResultSet rsCheck = psCheck.executeQuery();
@@ -41,7 +41,6 @@ public class AddItemDaoImpl implements AddItemDao {
                 if (count == 0) {
                     String sql2 = "INSERT INTO order_item (item_id, quantity, total_price, item_buy, uid) VALUES ( ?, ?, ?, ?, ?)"; // 假设order_id是已知的
                     ps2 = conn.prepareStatement(sql2);
-
                     ps2.setFloat(1, item_id);
                     ps2.setInt(2, quantity);
                     ps2.setFloat(3, total_price);

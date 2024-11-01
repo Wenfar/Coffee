@@ -2,17 +2,8 @@
 .tableone {
     padding-top: 10px;
     margin-top: 80px; /* 设置大于菜单栏的高度，避免被遮挡 */
-
     width: 1100px;
 }
-
-/*.tableone {*/
-/*    padding-top: 100px; !* 调整表格顶部间距 *!*/
-/*    margin: 10px 0 0 280px;*/
-/*    width: 1100px; !* 设置表格宽度 *!*/
-/*    margin-top: 100px;*/
-/*}*/
-
 /* 表格的样式 */
 .tableone table {
     width: 100%; /* 表格宽度填充父容器 */
@@ -21,8 +12,8 @@
     border-spacing: 0; /* 边框间距设为0 */
     border-top: 1px solid #ccc; /* 仅显示上边框 */
     border-bottom: 1px solid #ccc; /* 仅显示下边框 */
-    text-align: center; /* 让表格内容居中显示 */
-    margin-left: 280px;
+    /*text-align: center; !* 让表格内容居中显示 *!*/
+    margin-left: 20px;
     margin-top: 25px;
 }
 

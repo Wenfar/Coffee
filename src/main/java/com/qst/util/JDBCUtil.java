@@ -4,10 +4,15 @@ import java.sql.*;
 
 public class JDBCUtil {
 
+//    /*1. 数据库链接信息*/
+//    private static String url = "jdbc:mysql://localhost:3306/coffee?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true";
+//    private static String userName = "root";
+//    private static String password = "root";
+
     /*1. 数据库链接信息*/
-    private static String url = "jdbc:mysql://localhost:3306/coffee?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true";
+    private static String url = "jdbc:mysql://myawsdb.cbgy8ss5nnam.us-east-1.rds.amazonaws.com:3306/coffee?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true";
     private static String userName = "root";
-    private static String password = "root";
+    private static String password = "rootroot";
 
     /*2. 加载数据库驱动*/
     static{

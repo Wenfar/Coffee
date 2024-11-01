@@ -45,7 +45,6 @@ public class ItemsInforDaoImpl implements ItemsInforDao {
                         itemInfor.setTotal_price(rs1.getFloat("total_price"));
                         itemInfor.setItem_buy(rs1.getString("item_buy"));
                         itemInfor.setUid(uid);
-
                         itemInfor.setItem_name(rs2.getString("item_name"));
                         itemInfor.setItem_describtion(rs2.getString("item_describtion"));
                         itemInfor.setItem_price(rs2.getFloat("item_price"));
@@ -69,7 +68,6 @@ public class ItemsInforDaoImpl implements ItemsInforDao {
             // Close the inner query's resources if they were not closed in the loop
             JDBCUtil.close(null, ps2, rs2);
         }
-
         return itemsInforList;
     }
 }

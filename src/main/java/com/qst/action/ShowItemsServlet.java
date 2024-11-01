@@ -1,9 +1,7 @@
 package com.qst.action;
-
 import com.qst.entity.ItemsInfor;
 import com.qst.service.ItemsInforService;
 import com.qst.service.impl.ItemsInforServiceImpl;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
