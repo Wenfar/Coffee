@@ -11,7 +11,10 @@ public class Database {
     public Database() throws ClassNotFoundException {
         Class.forName("com.mysql.cj.jdbc.Driver");
         try {
-            this.con = DriverManager.getConnection("jdbc:mysql://myawsdb.cbgy8ss5nnam.us-east-1.rds.amazonaws.com:3306/coffee?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true", "root", "rootroot");
+            //this.con = DriverManager.getConnection("jdbc:mysql://myawsdb.cbgy8ss5nnam.us-east-1.rds.amazonaws.com:3306/coffee?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true", "root", "rootroot");
+            //this.con = DriverManager.getConnection("jdbc:mysql://localhost:3306/cloud?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true", "root", "rootroot");
+            //以下这串代码这本地可以运行
+            this.con = DriverManager.getConnection("jdbc:mysql://localhost:3306/coffee?characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true", "root", "root");
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

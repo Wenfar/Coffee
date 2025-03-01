@@ -3,15 +3,17 @@
 <%@ page import="com.qst.entity.Order" %>
 <%@ page import="java.util.List" %>
 <%@ page import="db.OrderCreateToDB" %>
+<%@ page import="com.qst.util.JDBCUtil" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.PreparedStatement" %>
+<%@ page import="java.sql.SQLException" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
     <title>订单管理</title>
 </head>
-<%--<link href="css/market.css" type="text/css" rel="stylesheet" />--%>
 <link href="css/main.css" type="text/css" rel="stylesheet" />
 <link href="css/orders_admin.css" type="text/css" rel="stylesheet" />
-
 <body>
 <%// 检查是否有登录的用户
     session = request.getSession(false);
@@ -19,10 +21,32 @@
     if (session != null) {
         username = (String) session.getAttribute("username");
     }
+
+    String orderId = request.getParameter("order_id");
+    String newStatus = request.getParameter("new_status");
+
+    if (orderId != null && newStatus != null) {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = JDBCUtil.getConnection();
+            String sql = "UPDATE orders SET order_status = ? WHERE order_id = ?";
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, newStatus);
+            pstmt.setString(2, orderId);
+            rs = pstmt.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            JDBCUtil.close(conn, pstmt,rs);
+        }
+    }
 %>
 
 <div class="menu-bar">
-    <h1 class="logo">lucking coffee</h1>
+    <h1 class="logo">winning coffee</h1>
     <ul>
         <% if (username == null) { %><!-- 未登录时显示登录/注册按钮 -->
         <li>
@@ -68,7 +92,8 @@
         <div class="sidebar">
             <ul>
                 <li><a href="orders_admin.jsp">订单管理</a></li>
-                <li><a href="add_item.jsp">库存管理</a></li>
+                <li><a href="menu_admin.jsp">商品管理</a></li>
+                <li><a href="add_item.jsp">添加商品</a></li>
             </ul>
         </div>
     </div>
@@ -76,7 +101,7 @@
     <div class="right">
         <div class="formcss">
             <form action="orders_admin" method="post">
-                请输入用户名：<input type="text" name="uid_search" style="width: 100px; text-align: center;">
+                请输入订单号：<input type="text" name="order_id_search" style="width: 100px; text-align: center;">
                 <button type="submit" class="btn" id="btn">确定</button>
             </form>
         </div>
@@ -89,7 +114,7 @@
                     <th>支付时间</th>
                     <th>总价</th>
                     <th>详情</th>
-                    <th>是否完成支付</th>
+                    <th>制作情况</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -124,19 +149,42 @@
                             </tbody>
                         </table>
                     </td>
-                    <td><%= order.getOrder_status() %></td>
+
+                    <td>
+                        <%= order.getOrder_status() %><br>
+                        <button onclick="updateOrderStatus('<%= order.getOrder_id() %>', '<%= order.getOrder_status().equals("制作中") ? "已完成" : "制作中" %>')">
+                            点击设为<%= order.getOrder_status().equals("制作中") ? "已完成" : "制作中" %>
+                        </button>
+                    </td>
+
+
                 </tr>
                 <%
                         }
-                    }
+                    }else {
                 %>
+                <tr><td colspan="5" >无订单数据</td> </tr>
+                <% } %>
                 </tbody>
             </table>
         </div>
     </div>
-
-
 </div>
+
+<script>
+    function updateOrderStatus(orderId, newStatus) {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "updateOrderStatus", true); // 设定请求的目标 Servlet
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                alert('订单状态更新成功！');
+                location.reload(); // 刷新页面以显示最新数据
+            }
+        };
+        xhr.send("order_id=" + orderId + "&new_status=" + newStatus);
+    }
+</script>
 
 
 

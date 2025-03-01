@@ -122,6 +122,135 @@ public class AdminDB {
     }
 
 
+    public static List<Order>  findOrderById(int order_id_search) throws SQLException {
+        List<Order> orderList = new ArrayList<>();
+        Connection conn = JDBCUtil.getConnection();
+        PreparedStatement ps1 = null;
+        ResultSet rs1 = null;
+        try {
+            conn = JDBCUtil.getConnection();
+            String sql1 = "SELECT * FROM orders WHERE order_id =? ";
+            ps1 = conn.prepareStatement(sql1);
+            ps1.setInt(1, order_id_search);
+            rs1 = ps1.executeQuery();
+            while (rs1.next()) {
+                int uid = rs1.getInt("user_id");
+                float order_total_price = rs1.getFloat("order_total_price");
+                LocalDateTime created_time = rs1.getTimestamp("created_time").toLocalDateTime();
+                String order_status = rs1.getString("order_status");
+
+                //查询order_item表
+                List<ItemsInfor> itemsInforList = new ArrayList<>();
+                String sql2 = "SELECT i.item_id, i.quantity, m.item_name, m.item_price, m.item_describtion "+
+                        " FROM order_item i JOIN menu m ON i.item_id = m.item_id" +
+                        " WHERE i.order_id = ?";
+                PreparedStatement ps2 = conn.prepareStatement(sql2);
+                ps2.setInt(1, order_id_search);
+                ResultSet rs2 = ps2.executeQuery();
+                while (rs2.next()) {
+                    int item_id = rs2.getInt("item_id");
+                    int quantity = rs2.getInt("quantity");
+                    String item_name = rs2.getString("item_name");
+                    float item_price = rs2.getFloat("item_price");
+                    String item_describtion = rs2.getString("item_describtion");
+                    ItemsInfor itemsInfor = new ItemsInfor();
+                    itemsInfor.setItem_id(item_id);
+                    itemsInfor.setQuantity(quantity);
+                    itemsInfor.setItem_name(item_name);
+                    itemsInfor.setItem_price(item_price);
+                    itemsInfor.setItem_describtion(item_describtion);
+                    itemsInforList.add(itemsInfor);
+                }
+                Order order = new Order(uid, order_total_price, created_time, order_status, itemsInforList);
+                order.setOrder_id(order_id_search);
+                orderList.add(order);
+            }
+        }catch (Exception e) {
+            e.printStackTrace();
+            throw new SQLException(e);
+        }finally {
+            JDBCUtil.close(conn, ps1, rs1);
+
+        }
+        return orderList;
+    }
+
+public static List<Order> findAllOrders() throws SQLException {
+        List<Order> orderList = new ArrayList<>();
+        PreparedStatement ps1 = null ,ps2 = null;
+        ResultSet rs1 = null, rs2 = null;
+        Connection conn = null;
+        try {
+             conn = JDBCUtil.getConnection();
+            String sql1 = "SELECT * FROM orders";
+             ps1 = conn.prepareStatement(sql1);
+             rs1 = ps1.executeQuery();
+            while (rs1.next()) {
+                int uid = rs1.getInt("user_id");
+                float order_total_price = rs1.getFloat("order_total_price");
+                LocalDateTime created_time = rs1.getTimestamp("created_time").toLocalDateTime();
+                String order_status = rs1.getString("order_status");
+                int order_id = rs1.getInt("order_id");
+
+                List<ItemsInfor> itemsInforList = new ArrayList<>();
+                String sql2 = "SELECT i.item_id, i.quantity, m.item_name, m.item_price, m.item_describtion "+
+                        " FROM order_item i JOIN menu m ON i.item_id = m.item_id" +
+                        " WHERE i.order_id = ?";
+                 ps2 = conn.prepareStatement(sql2);
+                ps2.setInt(1, order_id);
+                 rs2 = ps2.executeQuery();
+                while (rs2.next()) {
+                    int item_id = rs2.getInt("item_id");
+                    int quantity = rs2.getInt("quantity");
+                    String item_name = rs2.getString("item_name");
+                    float item_price = rs2.getFloat("item_price");
+                    String item_describtion = rs2.getString("item_describtion");
+                    ItemsInfor itemsInfor = new ItemsInfor();
+                    itemsInfor.setItem_id(item_id);
+                    itemsInfor.setQuantity(quantity);
+                    itemsInfor.setItem_name(item_name);
+                    itemsInfor.setItem_price(item_price);
+                    itemsInfor.setItem_describtion(item_describtion);
+                    itemsInforList.add(itemsInfor);
+                }
+                Order order = new Order(uid, order_total_price, created_time, order_status, itemsInforList);
+                order.setOrder_id(order_id);
+                orderList.add(order);
+
+            }
+        }catch (Exception e) {
+            e.printStackTrace();
+            throw new SQLException(e);
+        }
+    JDBCUtil.close(conn,ps1,rs1);
+        JDBCUtil.close(conn,ps2,rs2);
+        return orderList;
+}
+
+    public static void updateOrderStatus(String orderId, String newStatus) {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        try {
+            conn = JDBCUtil.getConnection();
+            String sql = "UPDATE orders SET order_status = ? WHERE order_id = ?";
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, newStatus);
+            pstmt.setString(2, orderId);
+
+            // 使用 executeUpdate() 来执行更新
+            int rowsAffected = pstmt.executeUpdate();
+            if (rowsAffected > 0) {
+                System.out.println("Order status updated successfully.");
+            } else {
+                System.out.println("No order found with the given ID.");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            JDBCUtil.close(conn, pstmt, null); // 不需要 ResultSet，传入 null
+        }
+    }
 
 
 }

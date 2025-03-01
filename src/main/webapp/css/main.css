@@ -173,7 +173,7 @@ input[name="r"]{
     position: relative;
 }
 .item img {
-    width: 80px; /* 设置图片宽度 */
+    width: 10000px; /* 设置图片宽度 */
     display: block; /* 去掉图片默认的行内间距 */
     margin: 40px auto; /* 水平居中 */
 }
@@ -248,6 +248,7 @@ input[name="r"]{
     flex-wrap: wrap;  /* 如果空间不够，自动换行 */
     background-color: rgba(245, 243, 243, 0.41);
     padding: 40px;
+
 }
 .subjectone {
     width: 420px;
@@ -313,7 +314,7 @@ input[name="r"]{
     cursor: pointer; /* 光标样式为手型 */
 }
 .footer {
-    background-color: #333;
+    background-color: #100d0d;
     color: #fff;
     text-align: center;
     padding: 10px 0;

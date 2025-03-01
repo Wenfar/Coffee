@@ -70,7 +70,7 @@
 <body>
 <div class="container">
     <img src="picture/logo.png" alt="Logo" class="logo" width="80px">
-    <div class="main-title">lucking coffee</div>
+    <div class="main-title">winning coffee</div>
 
     <h2>请选择登录身份</h2>
     <form id="loginForm" action="register" method="post" onsubmit="event.preventDefault(); handleFormSubmit(document.activeElement.value);">

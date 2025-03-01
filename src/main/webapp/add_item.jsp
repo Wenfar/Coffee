@@ -17,10 +17,7 @@
     if (session != null) {
         username = (String) session.getAttribute("username");
     }
-    String i_category = request.getParameter("item_category");
-    if (i_category == null){
-        i_category = "人气TOP";
-    }
+//
     Connection conn = JDBCUtil.getConnection();
     String sql = "SELECT DISTINCT item_category FROM menu";
     ResultSet rs1;
@@ -30,7 +27,7 @@
 %>
 
 <div class="menu-bar">
-    <h1 class="logo">lucking coffee</h1>
+    <h1 class="logo">winning coffee</h1>
     <ul>
         <% if (username == null) { %><!-- 未登录时显示登录/注册按钮 -->
         <li>

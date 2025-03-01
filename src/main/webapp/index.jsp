@@ -19,11 +19,9 @@
     <h1 class="logo">winning coffee</h1>
     <ul>
         <li><a href="index.jsp">首页</a></li>
-        <!-- 根据是否登录决定跳转 ,把 market.jsp 链接改成 #，防止在点击时默认跳转。-->
         <li><a href="#" id="marketLink">商品</a><i class="fas fa-caret-down"></i></li>
         <li><a href="#" id="cartLink">购物车</a></li>
         </li>
-
         <% if (username == null) { %><!-- 未登录时显示登录/注册按钮 -->
         <li>
             <button id="loginRegisterButton" type="button">登录/注册</button>
@@ -34,7 +32,7 @@
             </script>
         </li>
         <% } else { %>
-        <li><!-- 已登录时显示用户名和退出按钮 -->
+        <li>
             <button type="button"><%= username %></button>
         </li>
         <li>
@@ -49,7 +47,6 @@
     </ul>
 </div>
 
-<!-- JavaScript 判断逻辑 -->
 <script>
     document.getElementById('marketLink').addEventListener('click', function(e) {
         <% if (username != null) { %>
@@ -74,43 +71,27 @@
     });
 </script>
 
-<div class="slidershow middle">
-    <div class="slides">
+<div class="slidershow middle">    <div class="slides">
         <input type="radio" name="r" id="r1" checked>
         <input type="radio" name="r" id="r2">
         <input type="radio" name="r" id="r3">
         <input type="radio" name="r" id="r4">
         <input type="radio" name="r" id="r5">
-<%--        <div class="slide s1">--%>
-<%--            <img src="picture/bear.png" alt="">--%>
-<%--        </div>--%>
-<%--        <div class="slide">--%>
-<%--            <img src="picture/big_logo.png" alt="">--%>
-<%--        </div>--%>
-<%--        <div class="slide">--%>
-<%--            <img src="picture/hand.png" alt="">--%>
-<%--        </div>--%>
-<%--        <div class="slide">--%>
-<%--            <img src="picture/men.png" alt="">--%>
-<%--        </div>--%>
-<%--        <div class="slide">--%>
-<%--            <img src="picture/bear2.png" alt="">--%>
-<%--        </div>--%>
 
         <div class="slide s1">
-            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png?response-content-disposition=inline&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEPP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCIBn4xkVJZrDJF84XiY9UjeKnwywHLbO80GfWDNg%2FL8PzAiA25Tn6uTplvB92HfMcTzBEUM3ToHw1mOuD1VFiLjl5AyrOAwhsEAAaDDIzODIwMjA0NTMwNyIMbaTAHm65tu9YBuKiKqsDkXnZ41v3kqynS%2BJmFhZ05%2BQwZKOMqjISa4J18tJ%2B%2F6iZjDazlDFeA1BkXyKroi%2F%2FER70lDDPnIyViqKEFxmDa32SwuS5CocHnsn2i8dwPUuMgNeHE%2FmrsV%2FFRJva4OaVX9G51eJNL2OHuIjI922T%2FCCV87eZneMkkIa%2FXLteBh5oOGzOmgL%2FqwNcZBFfCAoUsLPRP%2BGGSzUxZKriSV6oDmbT%2FVMIBvHGDZLUTD9BcyphIsX4RJqruXtnBQs4ErewzwGdumvsU77EhSRGBN8nIs%2BZVa5wIJx3DFy9t%2FsntYykyXCCQA1C4eawW07zQX6mGKEA6fAT33f6OJGQe46MSKAnMRumdYA8%2F1MeSoSfoq%2Fw9Jcet3pvXnpbwjzmfFL5RqyDnk%2FxJzn9zFJam6XE4NjcqXe4N4mlRFrQINsDll3%2FYlAsSH%2BlCBaaHZcYoHYLEwSVRQW5X9%2FR8hfuDAkngKEdyLgQDtwjhA3d32WZbCOLUxthvGx%2FSjscY78qDcLBpkxfwxHPocu45s7LErq%2FURdP0TAtqyPMzi9DuXTKrpuQPg%2Fs3dVubkKZOTC2%2FYW5Bjq4ArVWC03H2p%2BgTYrE7JxkEb4Jr8Z%2BtJLUsAatTCEN0SFnumr6xTrbPFAdUpPtMpnEBcYl%2FRIMPXoXJDD3yhXgmdFhRjacpe9BlWaChb7peaZYCXFajKiwu9isNbhEnyxWDH%2FlkHKt3YJIC%2BVsCs8%2FJVHZg75cUvNnHtUwa9Lry5YHz54HTBJUox%2BjAp5VSaciw5BpRHyahBoQBNFP2F3C42UFB7%2F73e7ZgWtblD%2BBibZJwJkMGPs3yGfuwuAdVxcxCw9BleBeB6MF%2Bf3jSf0KdHaKUWDl9yO1via%2BQWePbokx8afj2oupRD4nWfRn37XrSkepilOJ%2B%2FUtk0duAeF2nhhSLJtB0dIh%2BfBk09jBBq6n7PR1msNvHNZ4ID4EWYZTETJ1GZbZMkQYijr91zYs3yKNlkr4HJJQcw%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIATO5PSYN5QKXBYY6B%2F20241030%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20241030T025032Z&X-Amz-Expires=43200&X-Amz-SignedHeaders=host&X-Amz-Signature=904d83369023b41b568ad09924fb4554fa265fbac3dab446033f61f4cbe61eb4" alt="">
+            <img src="picture/index1.png" alt="">
         </div>
         <div class="slide">
-            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png?response-content-disposition=inline&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEPP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCIBn4xkVJZrDJF84XiY9UjeKnwywHLbO80GfWDNg%2FL8PzAiA25Tn6uTplvB92HfMcTzBEUM3ToHw1mOuD1VFiLjl5AyrOAwhsEAAaDDIzODIwMjA0NTMwNyIMbaTAHm65tu9YBuKiKqsDkXnZ41v3kqynS%2BJmFhZ05%2BQwZKOMqjISa4J18tJ%2B%2F6iZjDazlDFeA1BkXyKroi%2F%2FER70lDDPnIyViqKEFxmDa32SwuS5CocHnsn2i8dwPUuMgNeHE%2FmrsV%2FFRJva4OaVX9G51eJNL2OHuIjI922T%2FCCV87eZneMkkIa%2FXLteBh5oOGzOmgL%2FqwNcZBFfCAoUsLPRP%2BGGSzUxZKriSV6oDmbT%2FVMIBvHGDZLUTD9BcyphIsX4RJqruXtnBQs4ErewzwGdumvsU77EhSRGBN8nIs%2BZVa5wIJx3DFy9t%2FsntYykyXCCQA1C4eawW07zQX6mGKEA6fAT33f6OJGQe46MSKAnMRumdYA8%2F1MeSoSfoq%2Fw9Jcet3pvXnpbwjzmfFL5RqyDnk%2FxJzn9zFJam6XE4NjcqXe4N4mlRFrQINsDll3%2FYlAsSH%2BlCBaaHZcYoHYLEwSVRQW5X9%2FR8hfuDAkngKEdyLgQDtwjhA3d32WZbCOLUxthvGx%2FSjscY78qDcLBpkxfwxHPocu45s7LErq%2FURdP0TAtqyPMzi9DuXTKrpuQPg%2Fs3dVubkKZOTC2%2FYW5Bjq4ArVWC03H2p%2BgTYrE7JxkEb4Jr8Z%2BtJLUsAatTCEN0SFnumr6xTrbPFAdUpPtMpnEBcYl%2FRIMPXoXJDD3yhXgmdFhRjacpe9BlWaChb7peaZYCXFajKiwu9isNbhEnyxWDH%2FlkHKt3YJIC%2BVsCs8%2FJVHZg75cUvNnHtUwa9Lry5YHz54HTBJUox%2BjAp5VSaciw5BpRHyahBoQBNFP2F3C42UFB7%2F73e7ZgWtblD%2BBibZJwJkMGPs3yGfuwuAdVxcxCw9BleBeB6MF%2Bf3jSf0KdHaKUWDl9yO1via%2BQWePbokx8afj2oupRD4nWfRn37XrSkepilOJ%2B%2FUtk0duAeF2nhhSLJtB0dIh%2BfBk09jBBq6n7PR1msNvHNZ4ID4EWYZTETJ1GZbZMkQYijr91zYs3yKNlkr4HJJQcw%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIATO5PSYN5QKXBYY6B%2F20241030%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20241030T025032Z&X-Amz-Expires=43200&X-Amz-SignedHeaders=host&X-Amz-Signature=904d83369023b41b568ad09924fb4554fa265fbac3dab446033f61f4cbe61eb4" alt="">
+            <img src="picture/index2.png" alt="">
         </div>
         <div class="slide">
-            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png" alt="">
+            <img src="picture/index3.png" alt="">
         </div>
         <div class="slide">
-            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png" alt="">
+            <img src="picture/index4.png" alt="">
         </div>
         <div class="slide">
-            <img src="https://elasticbeanstalk-us-east-1-238202045307.s3.us-east-1.amazonaws.com/bear.png?response-content-disposition=inline&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEPP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJGMEQCIBn4xkVJZrDJF84XiY9UjeKnwywHLbO80GfWDNg%2FL8PzAiA25Tn6uTplvB92HfMcTzBEUM3ToHw1mOuD1VFiLjl5AyrOAwhsEAAaDDIzODIwMjA0NTMwNyIMbaTAHm65tu9YBuKiKqsDkXnZ41v3kqynS%2BJmFhZ05%2BQwZKOMqjISa4J18tJ%2B%2F6iZjDazlDFeA1BkXyKroi%2F%2FER70lDDPnIyViqKEFxmDa32SwuS5CocHnsn2i8dwPUuMgNeHE%2FmrsV%2FFRJva4OaVX9G51eJNL2OHuIjI922T%2FCCV87eZneMkkIa%2FXLteBh5oOGzOmgL%2FqwNcZBFfCAoUsLPRP%2BGGSzUxZKriSV6oDmbT%2FVMIBvHGDZLUTD9BcyphIsX4RJqruXtnBQs4ErewzwGdumvsU77EhSRGBN8nIs%2BZVa5wIJx3DFy9t%2FsntYykyXCCQA1C4eawW07zQX6mGKEA6fAT33f6OJGQe46MSKAnMRumdYA8%2F1MeSoSfoq%2Fw9Jcet3pvXnpbwjzmfFL5RqyDnk%2FxJzn9zFJam6XE4NjcqXe4N4mlRFrQINsDll3%2FYlAsSH%2BlCBaaHZcYoHYLEwSVRQW5X9%2FR8hfuDAkngKEdyLgQDtwjhA3d32WZbCOLUxthvGx%2FSjscY78qDcLBpkxfwxHPocu45s7LErq%2FURdP0TAtqyPMzi9DuXTKrpuQPg%2Fs3dVubkKZOTC2%2FYW5Bjq4ArVWC03H2p%2BgTYrE7JxkEb4Jr8Z%2BtJLUsAatTCEN0SFnumr6xTrbPFAdUpPtMpnEBcYl%2FRIMPXoXJDD3yhXgmdFhRjacpe9BlWaChb7peaZYCXFajKiwu9isNbhEnyxWDH%2FlkHKt3YJIC%2BVsCs8%2FJVHZg75cUvNnHtUwa9Lry5YHz54HTBJUox%2BjAp5VSaciw5BpRHyahBoQBNFP2F3C42UFB7%2F73e7ZgWtblD%2BBibZJwJkMGPs3yGfuwuAdVxcxCw9BleBeB6MF%2Bf3jSf0KdHaKUWDl9yO1via%2BQWePbokx8afj2oupRD4nWfRn37XrSkepilOJ%2B%2FUtk0duAeF2nhhSLJtB0dIh%2BfBk09jBBq6n7PR1msNvHNZ4ID4EWYZTETJ1GZbZMkQYijr91zYs3yKNlkr4HJJQcw%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIATO5PSYN5QKXBYY6B%2F20241030%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20241030T025032Z&X-Amz-Expires=43200&X-Amz-SignedHeaders=host&X-Amz-Signature=904d83369023b41b568ad09924fb4554fa265fbac3dab446033f61f4cbe61eb4" alt="">
+            <img src="picture/index5.png" alt="">
         </div>
 
     </div>
@@ -141,23 +122,7 @@
         slides[currentSlide].classList.add('active');
     });
 </script>
-<div class="contentone">
-    <div class="item">
-        <img src="picture/Gaoxiao.png">
-        <div class="textone">高效</div>
-        <div class="texttwo">高效网课，学习加速站！</div>
-    </div>
-    <div class="item">
-        <img src="picture/Gongping.png">
-        <div class="textone">公平</div>
-        <div class="texttwo">每一分努力，均获公平对待，让考试见证您的真实才华！</div>
-    </div>
-    <div class="item">
-        <img src="picture/Kaifang.png">
-        <div class="textone">开放</div>
-        <div class="texttwo">"笔记分享，开放包容，思想无界！"</div>
-    </div>
-</div>
+
 <div class="teacher">
     <div class="text">名师推荐</div>
     <div class="intro">
@@ -209,72 +174,28 @@
         </div>
     </div>
     <div class="intro">
-        <div class="introduct">
-            <img src="picture/Liwenfang.jpg">
-            <div class="aaa">
-                <div class="introtextone">李文芳</div>
-                <div class="introtexttwo">名师介绍：主要负责“个人中心”界面的信息查询、学生考试系统（考试概览、考试详情、考试结果）、教师考试系统（查看题库详情、添加题库至我的试卷）。</div>
-            </div>
-        </div>
-        <div class="introduct">
-            <img src="picture/Tanlaoshi.jpg">
-            <div class="aaa">
-                <div class="introtextone">谭老师</div>
-                <div class="introtexttwo">名师介绍：西财24暑期实训3班班主任，认真负责，专业知识扎实，非常耐心地帮助同学们解决各种bug！</div>
-            </div>
-        </div>
+
     </div>
 </div>
+
 <div class="subject">
-    <div class="text">精品课程</div>
+    <div class="text">特色周边</div>
     <div class="subjectone">
-        <a href="https://www.icourse163.org/course/SWUFE-1003020009?from=searchPage&outVendor=zw_mooc_pcssjg_">
-            <img src="picture/Kecheng.png">
-        </a>
-        <div class="subjecttextone">互联网金融</div>
-        <div class="subjecttexttwo">帅青红</div>
-        <div class="subjecttextfour">教授</div>
-        <div class="subjecttextthree">课程概述</div>
-        <div class="subjecttextfive">《互联网金融》以银行金融机构和非金融支付企业的互联网金融服务为研究对象，包括互联网金融基础、互联网金融业务与互联网金融管理三部分。</div>
+        <img src="picture/index11.png">
+        <div class="subjecttextthree">小熊造型综合曲奇饼干</div>
     </div>
     <div class="subjectone">
-        <a href="https://www.icourse163.org/course/SCU-1207125815?from=searchPage&outVendor=zw_mooc_pcssjg_">
-            <img src="picture/Jinrongzichan.png">
-        </a>
-        <div class="subjecttextone">金融资产定价</div>
-        <div class="subjecttexttwo">徐子尧</div>
-        <div class="subjecttextfour">教授</div>
-        <div class="subjecttextthree">课程概述</div>
-        <div class="subjecttextfive">金融资产的定价是金融理论中最重要的问题之一，也是金融学课程体系的一个重要组成部分。本课程着力于讲述资金的时间价值、风险的量化管理、各类金融资产的价值分析以及金融资产投资组合的构建。</div>
+        <img src="picture/index12.png">
+        <div class="subjecttextthree">圣诞倒数礼物</div>
     </div>
     <div class="subjectone">
-        <a href="https://www.icourse163.org/spoc/course/SWUFE-1002673003?from=searchPage&outVendor=zw_mooc_pcssjg_">
-            <img src="picture/Shuishouxue.png">
-        </a>
-        <div class="subjecttextone">税收学</div>
-        <div class="subjecttexttwo">郝晓薇</div>
-        <div class="subjecttextfour">教授</div>
-        <div class="subjecttextthree">课程概述</div>
-        <div class="subjecttextfive">本课程旨在从理论与实务两个视角，全面而基础地介绍国家税收相关内容。通过本课程的学习，可以了解和掌握税收的概念与特征、原则与效应、负担与转嫁等基础理论及我国目前税种制度。</div>
+        <img src="picture/index13.png">
+        <div class="subjecttextthree">时尚联合周边</div>
     </div>
-</div>
-<div class="collegue">
-    <div class="text">合作学院</div>
-    <a href="https://jinrong.swufe.edu.cn/index.htm">
-        <img src="picture/Jinrong.png">
-    </a>
-    <a href="https://it.swufe.edu.cn/">
-        <img src="picture/Jisuanji.png">
-    </a>
-    <a href="https://gs.swufe.edu.cn/">
-        <img src="picture/MBA.png">
-    </a>
-    <a href="https://dids.swufe.edu.cn/">
-        <img src="picture/Telahua.png">
-    </a>
 </div>
 <footer class="footer">
-    &copy; 2024 “试金石”——金融学习平台
+    &copy; winning coffee 联系我们：19982076052
 </footer>
+
 </body>
 </html>

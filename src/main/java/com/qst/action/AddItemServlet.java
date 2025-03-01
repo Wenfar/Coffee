@@ -40,7 +40,8 @@ public class AddItemServlet extends HttpServlet {
         Part itemImagePart = request.getPart("item_image");
         String itemImageFileName = itemImagePart.getSubmittedFileName();
         // 设置上传路径
-        String uploadPath = "D:\\IdeaCode\\coffee\\src\\main\\webapp\\picture";
+//        String uploadPath = "D:\\IdeaCode\\coffee\\src\\main\\webapp\\picture";
+        String uploadPath = "C:\\Users\\Administrator\\Downloads\\Tomcat\\apache-tomcat-9.0.91\\webapps\\coffee\\picture";
         File uploadDir = new File(uploadPath);
         if (!uploadDir.exists()) uploadDir.mkdirs(); // 如果目录不存在，则创建
 

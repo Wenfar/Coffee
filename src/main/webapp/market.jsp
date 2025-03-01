@@ -34,7 +34,7 @@
 %>
 
 <div class="menu-bar">
-    <h1 class="logo">lucking coffee</h1>
+    <h1 class="logo">winning coffee</h1>
     <ul>
         <li><a href="index.jsp">首页</a></li>
         <li><a href="#" id="marketLink">商品</a><i class="fas fa-caret-down"></i></li>

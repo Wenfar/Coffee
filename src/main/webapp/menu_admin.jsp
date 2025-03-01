@@ -27,14 +27,12 @@
     PreparedStatement stm1;
     stm1 = conn.prepareStatement(sql1);
     rs1 = stm1.executeQuery();
-    String error = request.getParameter("error");
-    String itemIdWithError = request.getParameter("item_id");
 %>
 
 
 
 <div class="menu-bar">
-    <h1 class="logo">lucking coffee</h1>
+    <h1 class="logo">winning coffee</h1>
     <ul>
         <% if (username == null) { %><!-- 未登录时显示登录/注册按钮 -->
         <li>
@@ -91,10 +89,11 @@
     <div class="subjectq">
             <%
                 while (rs1.next()) {
-//                    String item_id = String.valueOf(rs1.getInt("item_id"));
+
             %>
         <div class="subjectoneq">
         <form action="menuAdmin" method="post">
+
                 <img src="picture/<%=rs1.getString("item_image")%>" style="width: 300px; height: auto;">
                 <div class="subjecttextone">
                     商品名称：<input name="item_name" value="<%=rs1.getString("item_name")%>"/>

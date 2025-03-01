@@ -21,6 +21,24 @@ public class OrderCreateToDB {
 
             conn.setAutoCommit(false);
 
+            // 插入订单并获取生成的order_id
+            ps1.setInt(1, order.getUid());
+            ps1.setFloat(2, order.getOrder_total_price());
+            ps1.setTimestamp(3, Timestamp.valueOf(order.getCreated_time()));
+            ps1.setString(4, "制作中");
+            ps1.executeUpdate();
+
+            // 获取生成的order_id
+            int orderId;
+            try (ResultSet rsOrderId = ps1.getGeneratedKeys()) {
+                if (rsOrderId.next()) {
+                    orderId = rsOrderId.getInt(1);
+                } else {
+                    throw new SQLException("创建订单失败，未获取到订单order_id");
+                }
+            }
+
+            // 遍历每个订单项
             for (ItemsInfor item : order.getOrderItems()) {
                 try (PreparedStatement ps3 = conn.prepareStatement(sql3)) {
                     ps3.setInt(1, item.getItem_id());
@@ -32,40 +50,23 @@ public class OrderCreateToDB {
 
                             // 检查库存是否足够
                             if (itemStock < newQuantity) {
-                                // 抛出异常以显示用户消息
                                 throw new SQLException(itemName + "的库存不足，请减少数量");
                             }
 
-                            // 库存足够，插入订单
-                            ps1.setInt(1, order.getUid());
-                            ps1.setFloat(2, order.getOrder_total_price());
-                            ps1.setTimestamp(3, Timestamp.valueOf(order.getCreated_time()));
-                            ps1.setString(4, "制作中");
-                            ps1.executeUpdate();
+                            // 更新 order_item 表
+                            ps2.setInt(1, orderId);  // 使用之前生成的order_id
+                            ps2.setInt(2, newQuantity);
+                            ps2.setFloat(3, item.getTotal_price());
+                            ps2.setInt(4, item.getItem_id());
+                            ps2.setInt(5, order.getUid());
+                            ps2.executeUpdate();
 
-                            // 获取生成的order_id
-                            try (ResultSet rsOrderId = ps1.getGeneratedKeys()) {
-                                if (rsOrderId.next()) {
-                                    int orderId = rsOrderId.getInt(1);
-
-                                    // 更新 order_item 表
-                                    ps2.setInt(1, orderId);
-                                    ps2.setInt(2, newQuantity);
-                                    ps2.setFloat(3, item.getTotal_price());
-                                    ps2.setInt(4, item.getItem_id());
-                                    ps2.setInt(5, order.getUid());
-                                    ps2.executeUpdate();
-
-                                    // 更新 menu 表中的 item_stock
-                                    String sqlUpdateStock = "UPDATE menu SET item_stock = item_stock - ? WHERE item_id = ?";
-                                    try (PreparedStatement psUpdateStock = conn.prepareStatement(sqlUpdateStock)) {
-                                        psUpdateStock.setInt(1, newQuantity);
-                                        psUpdateStock.setInt(2, item.getItem_id());
-                                        psUpdateStock.executeUpdate();
-                                    }
-                                } else {
-                                    throw new SQLException("创建订单失败，未获取到订单order_id");
-                                }
+                            // 更新 menu 表中的 item_stock
+                            String sqlUpdateStock = "UPDATE menu SET item_stock = item_stock - ? WHERE item_id = ?";
+                            try (PreparedStatement psUpdateStock = conn.prepareStatement(sqlUpdateStock)) {
+                                psUpdateStock.setInt(1, newQuantity);
+                                psUpdateStock.setInt(2, item.getItem_id());
+                                psUpdateStock.executeUpdate();
                             }
                         } else {
                             throw new SQLException("未找到 item_id: " + item.getItem_id());
@@ -77,13 +78,9 @@ public class OrderCreateToDB {
             conn.commit();
         } catch (SQLException e) {
             e.printStackTrace();
-            // 这里是用来在 servlet 中显示的
             throw new SQLException("订单保存失败: " + e.getMessage(), e);
         }
     }
-
-
-
 
     public static List<Order> searchOrders(int uid) throws SQLException {
         List<Order> orderList = new ArrayList<>();
@@ -140,13 +137,8 @@ public class OrderCreateToDB {
             throw new SQLException(e);
         }finally {
             JDBCUtil.close(conn, ps1, rs1);
-
         }
-
-
-
         return orderList;
-
 
     }
 }

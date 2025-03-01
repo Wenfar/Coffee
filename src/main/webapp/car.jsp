@@ -27,7 +27,7 @@
     }
 %>
 <div class="menu-bar">
-    <h1 class="logo">lucking coffee</h1>
+    <h1 class="logo">winning coffee</h1>
     <ul>
         <li><a href="index.jsp">首页</a></li>
         <!-- 根据是否登录决定跳转 ,把 market.jsp 链接改成 #，防止在点击时默认跳转。-->

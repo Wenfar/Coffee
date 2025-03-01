@@ -15,7 +15,7 @@
     }
 %>
 <div class="menu-bar">
-    <h1 class="logo">lucking coffee</h1>
+    <h1 class="logo">winning coffee</h1>
     <ul>
 
         <% if (username == null) { %><!-- 未登录时显示登录/注册按钮 -->

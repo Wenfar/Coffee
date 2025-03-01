@@ -76,11 +76,11 @@ public class RegisterServlet extends HttpServlet {
     private String getRedirectUrl(String identify) {
         switch (identify) {
             case "admin_identify":
-                return "http://localhost:8080/coffee/login_admin.jsp"; // 管理者登录页面
+                return "login_admin.jsp"; // 管理者登录页面
             case "user_identify":
-                return "http://localhost:8080/coffee/login_user.jsp"; // 学生登录页面
+                return "login_user.jsp"; // 学生登录页面
             default:
-                return "http://localhost:8080/coffee/login.jsp"; // 默认登录页面
+                return "login.jsp"; // 默认登录页面
         }
     }
 
