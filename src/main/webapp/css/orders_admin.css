@@ -1,0 +1,165 @@
+.container {
+    display: flex; /* 使用 Flexbox 布局 */
+    flex-direction: row; /* 设置主轴为水平 */
+    /*justify-content: space-between; !* 水平方向均匀分布 *!*/
+    background-color: rgba(245, 243, 243, 0.41);
+    padding: 40px;
+}
+
+
+/*最左侧category的布局*/
+.qqq {
+    display: flex;
+    padding-top: 50px;
+}
+
+.sidebar {
+    background-color: rgba(224, 199, 136, 0.33);
+    width: 250px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    position: fixed;
+    left: 0; /* 确保侧边栏固定在左侧 */
+    height: calc(100vh - 90px); /* 计算侧边栏的高度 */
+    overflow-y: auto; /* 超出内容时显示滚动条 */
+    margin-top: -10px;
+}
+
+.sidebar h2 {
+    padding-left: 70px;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-top: 15px;
+}
+
+.sidebar li a {
+    text-decoration: none;
+    color: #0a0a0a;
+    display: block;
+    padding: 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    font-size: 20px;
+    padding-left: 62px;
+}
+
+.sidebar li a:hover {
+    background-color: #e0c788;
+}
+
+
+
+
+
+.right {
+    display: Flex;  /* 使用 Flexbox 布局 */
+    justify-content: space-between;  /* 水平方向均匀分布 */
+
+    align-items: flex-start; /* 垂直方向顶部对齐 */
+
+    flex-wrap: wrap;  /* 如果空间不够，自动换行 */
+    background-color: rgba(245, 243, 243, 0.41);
+    padding: 40px;
+}
+
+.formcss {
+    display: flex; /* 使用 Flexbox 布局 */
+    justify-content: center; /* 水平方向居中对齐 */
+    align-items: center; /* 垂直方向居中对齐（可选，根据需要） */
+    background-color: rgba(245, 243, 243, 0.41);
+    padding: 20px; /* 可以调整内边距 */
+    margin-left: 600px;
+
+    font-family: 'Arial', sans-serif; /* 设置字体 */
+    font-size: 18px; /* 增大字体大小 */
+    color: #2c2c2c; /* 深色字体 */
+}
+
+.formcss input[type="text"] {
+    font-family: 'Arial', sans-serif; /* 输入框字体 */
+    font-size: 18px; /* 增大输入框字体大小 */
+    text-align: center; /* 输入框文字居中 */
+    color: #2c2c2c; /* 输入框字体颜色 */
+    padding: 5px;
+    margin: 0 20px;
+}
+
+.formcss button {
+    font-family: 'Arial', sans-serif; /* 按钮字体 */
+    font-size: 18px; /* 增大按钮字体大小 */
+    color: #100d0d; /* 按钮文字颜色 */
+    background-color: #ead48a; /* 按钮背景颜色（深色） */
+    border: none; /* 去除默认边框 */
+    padding: 5px 5px; /* 调整按钮内边距 */
+    border-radius: 5px; /* 圆角按钮 */
+    cursor: pointer; /* 鼠标悬停时显示手型 */
+}
+
+.formcss button:hover {
+    background-color: #6a6a6a; /* 鼠标悬停时按钮背景颜色 */
+}
+
+/* 表格容器的样式 */
+.tableone {
+    /*padding-top: 10px;*/
+    /*margin-top: 80px; !* 设置大于菜单栏的高度，避免被遮挡 *!*/
+    width: 1100px;
+    margin-left: 300px;
+}
+/* 表格的样式 */
+.tableone table {
+    width: 100%; /* 表格宽度填充父容器 */
+    border-collapse: collapse;
+    border: none;
+    border-spacing: 0; /* 边框间距设为0 */
+    border-top: 1px solid #ccc; /* 仅显示上边框 */
+    border-bottom: 1px solid #ccc; /* 仅显示下边框 */
+    /*text-align: center; !* 让表格内容居中显示 *!*/
+    margin-left: 20px;
+    margin-top: 25px;
+}
+
+/* 表头和表格单元格的样式 */
+.tableone th, .tableone td {
+    padding: 10px;
+    color: #444;
+    text-align: center;
+    border-left: none; /* 去除左边框 */
+    border-right: none; /* 去除右边框 */
+}
+
+/* 表头样式 */
+.tableone th {
+    background-color: #eadab2;
+    border-top: 3px solid rgba(224, 199, 136, 0.69);
+    height: 30px;
+}
+
+/* 鼠标悬停时的表格行样式 */
+.tableone tbody tr:hover {
+    background-color: #eef6ff; /* 鼠标悬停行的背景色 */
+}
+
+/* 按钮的样式 */
+.tableone button {
+    padding: 5px 10px;
+    background-color: rgba(171, 138, 54, 0.51); /* 按钮背景颜色 */
+    color: #fff; /* 按钮文字颜色 */
+    border: none;
+    cursor: pointer;
+    border-radius: 6px; /* 圆角按钮 */
+}
+
+/* 按钮鼠标悬停时的样式 */
+.tableone button:hover {
+    background-color: rgba(165, 189, 204, 0.58); /* 悬停背景颜色 */
+}
+

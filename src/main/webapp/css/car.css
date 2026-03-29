@@ -1,0 +1,54 @@
+/* 表格容器的样式 */
+.tableone {
+    padding-top: 10px;
+    margin-top: 80px; /* 设置大于菜单栏的高度，避免被遮挡 */
+    width: 1100px;
+}
+/* 表格的样式 */
+.tableone table {
+    width: 100%; /* 表格宽度填充父容器 */
+    border-collapse: collapse;
+    border: none;
+    border-spacing: 0; /* 边框间距设为0 */
+    border-top: 1px solid #ccc; /* 仅显示上边框 */
+    border-bottom: 1px solid #ccc; /* 仅显示下边框 */
+    /*text-align: center; !* 让表格内容居中显示 *!*/
+    margin-left: 20px;
+    margin-top: 25px;
+}
+
+/* 表头和表格单元格的样式 */
+.tableone th, .tableone td {
+    padding: 10px;
+    color: #444;
+    text-align: center;
+    border-left: none; /* 去除左边框 */
+    border-right: none; /* 去除右边框 */
+}
+
+/* 表头样式 */
+.tableone th {
+    background-color: #eadab2;
+    border-top: 3px solid rgba(224, 199, 136, 0.69);
+    height: 30px;
+}
+
+/* 鼠标悬停时的表格行样式 */
+.tableone tbody tr:hover {
+    background-color: #eef6ff; /* 鼠标悬停行的背景色 */
+}
+
+/* 按钮的样式 */
+.tableone button {
+    padding: 5px 10px;
+    background-color: rgba(171, 138, 54, 0.51); /* 按钮背景颜色 */
+    color: #fff; /* 按钮文字颜色 */
+    border: none;
+    cursor: pointer;
+    border-radius: 6px; /* 圆角按钮 */
+}
+
+/* 按钮鼠标悬停时的样式 */
+.tableone button:hover {
+    background-color: rgba(165, 189, 204, 0.58); /* 悬停背景颜色 */
+}

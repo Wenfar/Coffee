@@ -1,0 +1,205 @@
+:root{
+    --color-primary: #ffffff;
+    --color-white: #757474;
+    --color-black: #e0c788;
+    --color-black-1:#212b38;
+    --color-orange: #6c6a6a;
+}
+/*body, .container {*/
+/*    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;*/
+/*    background-color: #f7f7f7;*/
+/*    color: #333;*/
+
+/*}*/
+
+.header {
+    background-color: #B38922; /* 顶部导航颜色 */
+    color: #b38922;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.user-info {
+    display: flex;
+    align-items: center; /* 垂直居中对齐 */
+    padding: 0 20px; /* 根据需要调整间距 */
+}
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #B38922;
+    margin-right: 0px;/* 照片与用户名之间的间距 */
+}
+.user-name {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.nav-links a:hover {
+    background-color:#B38922; /* 导航链接悬停效果 */
+}
+.section {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+.section-title {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+.profile-basic-info {
+    font-size: 0.9em;
+    list-style: none;
+    padding: 0;
+}
+.profile-basic-info li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+.profile-basic-info li:last-child {
+    border-bottom: none;
+}
+.edit-profile {
+    text-align: right;
+    margin-top: 10px;
+}
+.edit-profile a {
+    color: #B38922;
+    text-decoration: underline;
+}
+.course-list, .exam-list {
+    list-style: none;
+    padding: 0;
+}
+.list-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+.list-item:last-child {
+    border-bottom: none;
+}
+.item-title {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+.item-meta {
+    font-size: 0.9em;
+    color: #666;
+}
+.footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:sans-serif;
+    margin:0;
+    padding:0;
+}
+.logo{
+    color:var(--color-orange);
+    font-size:60px;
+}
+.menu-bar{
+    background-color:var(--color-black);
+    height:93px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 5%;
+    position: fixed;
+    top: 0; /* 确保菜单栏位于屏幕顶部 */
+    z-index: 1000; /* 确保菜单栏在其他内容之上 */
+    margin-bottom: 50px;
+}
+.menu-bar ul{
+    list-style:none;
+    display:flex;
+}
+.menu-bar ul li{
+    padding:10px 30px;
+    position:relative;
+}
+.menu-bar ul li a{
+    font-size:23px;
+    color:var(--color-white);
+    text-decoration:none;
+    transition:all 0.3s;
+}
+.menu-bar ul li button {
+    font-size: 20px;
+    padding: 3px 15px; /* 按钮内边距 */
+    border: none; /* 去除边框 */
+    background-color: #e0cc9b; /* 背景颜色 */
+    color: #757474FF; /* 文字颜色 */
+    cursor: pointer; /* 光标样式为手型 */
+    border-radius: 25px; /* 圆角 */
+    transition: background-color 0.3s ease; /* 过渡效果 */
+
+    /* 阴影效果 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.menu-bar ul li button:hover {
+    background-color: #ffffff; /* 鼠标悬停时的背景颜色 */
+}
+.menu-bar ul li button:focus {
+    outline: none; /* 去除聚焦时的边框 */
+    box-shadow: 0 0 0 3px rgb(255, 255, 255); /* 添加聚焦时的阴影效果 */
+}
+.menu-bar ul li a:hover{
+    color:var(--color-primary);
+}
+.fas{
+    float:right;
+    margin-left:10px;
+    padding-top:3px;
+}
+.dropdown-menu{
+    display:none;
+    z-index: 999;
+}
+.menu-bar ul li:hover .dropdown-menu{
+    display:block;
+    position:absolute;
+    left:0;
+    top:100%;
+    background-color:var(--color-black);
+}
+.menu-bar ul li:hover .dropdown-menu ul{
+    display:block;
+    margin:15px;
+}
+.menu-bar ul li:hover .dropdown-menu ul li{
+    width:120px;
+    padding:10px;
+}
+
+.divcontainer{
+    width:1000px;
+    display:flex;
+    margin-top: 50px;
+}
+
+.cimg{
+    width: 240px;
+    height: 200px;
+}
